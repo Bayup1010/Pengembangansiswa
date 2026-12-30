@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIPEMBELAS — SD Negeri Jambu 01</title>
+  <style>
+    /* ============================================================
+       RESET & DESIGN TOKENS (100% Pure CSS - Tanpa CDN Eksternal)
+       ============================================================ */
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --border: #e2e8f0;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --radius: 12px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ============================================================
+       HEADER & NAVIGASI TAB
+       ============================================================ */
+    .app-header {
+      background: linear-gradient(135deg, #0f2660 0%, #1e3a8a 55%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(15, 38, 96, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #dbeafe;
+      margin-top: 2px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: #dbeafe;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: inherit;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .nav-tab.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    /* ============================================================
+       LAYOUT UTAMA & KARTU
+       ============================================================ */
+    .main-container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      flex: 1;
+    }
+
+    .view-section {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .view-section.active {
+      display: flex;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+      margin-top: 2px;
+    }
+
+    /* ============================================================
+       GRID & KPI CARDS
+       ============================================================ */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--primary-light);
+    }
+
+    .kpi-card.success { border-top-color: var(--success); }
+    .kpi-card.danger { border-top-color: var(--danger); }
+    .kpi-card.warning { border-top-color: var(--warning); }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-subtle);
+    }
+
+    .kpi-value {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 6px;
+      line-height: 1.1;
+    }
+
+    .kpi-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    /* ============================================================
+       GRAFIK BATANG CSS MURNI (9 MATA PELAJARAN)
+       ============================================================ */
+    .chart-wrap {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 10px;
+      align-items: end;
+      height: 220px;
+      padding: 20px 10px 8px;
+      border-bottom: 2px solid #cbd5e1;
+      background: linear-gradient(to top, rgba(37, 99, 235, 0.03) 0%, transparent 100%);
+      border-radius: 8px 8px 0 0;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .bar-val {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .bar-track {
+      width: 100%;
+      max-width: 48px;
+      height: 155px;
+      background: #e2e8f0;
+      border-radius: 8px 8px 4px 4px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      width: 100%;
+      border-radius: 8px 8px 0 0;
+      background: linear-gradient(180deg, #3b82f6 0%, #1e3a8a 100%);
+      transition: height 0.5s ease;
+    }
+
+    .bar-fill.low {
+      background: linear-gradient(180deg, #f87171 0%, #dc2626 100%);
+    }
+
+    .bar-fill.mid {
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+    }
+
+    .bar-fill.high {
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+    }
+
+    .chart-labels {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 10px;
+      padding: 8px 10px 0;
+      text-align: center;
+    }
+
+    .bar-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    /* ============================================================
+       FILTER, INPUT & BUTTONS
+       ============================================================ */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .input, .select, .textarea {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.875rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary-light);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary); }
+
+    .btn-dark {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-dark:hover { background: #172554; }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+    .btn-success:hover { background: #047857; }
+
+    .btn-warning {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .btn-warning:hover { background: #d97706; color: #ffffff; }
+
+    .btn-outline {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: var(--text);
+    }
+    .btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      border-radius: 7px;
+    }
+
+    /* ============================================================
+       TABEL RESPONSIF
+       ============================================================ */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      background: #ffffff;
+    }
+
+    thead th {
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .font-bold { font-weight: 700; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* ============================================================
+       BADGES
+       ============================================================ */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .badge-warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .badge-success {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .badge-primary {
+      background: var(--primary-soft);
+      color: var(--primary-light);
+      border-color: var(--primary-border);
+    }
+
+    /* ============================================================
+       BANNER KEMITRAAN & PERAN
+       ============================================================ */
+    .hero-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .role-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .role-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    /* ============================================================
+       PORTAL SISWA & CHECKLIST
+       ============================================================ */
+    .login-box {
+      max-width: 440px;
+      margin: 20px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb 0%, #059669 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      margin-bottom: 10px;
+    }
+
+    .task-item:hover {
+      border-color: var(--primary-light);
+      background: #f8fafc;
+    }
+
+    .task-item.done {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .task-item.done .task-text {
+      text-decoration: line-through;
+      color: var(--text-subtle);
+    }
+
+    .parent-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+
+    .status-choice {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      margin-bottom: 7px;
+      transition: all 0.15s;
+    }
+
+    .status-choice.active-1 { background: #059669; color: #fff; border-color: #059669; }
+    .status-choice.active-2 { background: #d97706; color: #fff; border-color: #d97706; }
+    .status-choice.active-3 { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+    /* ============================================================
+       MODAL
+       ============================================================ */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 100;
+      padding: 20px;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 900px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      margin: 20px auto;
+    }
+
+    .modal-header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-body {
+      padding: 22px;
+    }
+
+    /* ============================================================
+       KARTU LOGIN NISN SIAP GUNTING
+       ============================================================ */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .nisn-card {
+      border: 2px dashed #64748b;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .nisn-code {
+      margin-top: 8px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      font-family: ui-monospace, monospace;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.8px;
+    }
+
+    /* ============================================================
+       TOAST NOTIFICATION
+       ============================================================ */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 200;
+      display: none;
+    }
+
+    .toast.show { display: block; }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .app-footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      padding: 16px 20px 24px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .chart-wrap, .chart-labels {
+        gap: 6px;
+      }
+      .bar-label { font-size: 0.62rem; }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; align-items: stretch; }
+      .nav-tabs { justify-content: center; }
+    }
+
+    /* ============================================================
+       PRINT A4
+       ============================================================ */
+    .print-only { display: none; }
+
+    @media print {
+      body { background: #ffffff; }
+      .app-header, .app-footer, .no-print, .toast { display: none !important; }
+      .print-only { display: block !important; }
+      .main-container { padding: 0; max-width: 100%; }
+      .modal-backdrop {
+        position: static;
+        background: transparent;
+        padding: 0;
+        display: block !important;
+      }
+      .modal-dialog {
+        box-shadow: none;
+        border: none;
+        max-width: 100%;
+        margin: 0;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">🎓</div>
+        <div>
+          <div class="brand-title">SIPEMBELAS — SD Negeri Jambu 01</div>
+          <div class="brand-sub">Pengembangan Kemampuan Siswa & Program Belajar Rumah (ASAS 1) · Kelas 6 · T.A. 2026/2027</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button id="tabGuruBtn" class="nav-tab active" onclick="switchMode('guru')">📊 Dashboard Guru</button>
+        <button id="tabKemitraanBtn" class="nav-tab" onclick="switchMode('kemitraan')">🤝 Kemitraan Ortu</button>
+        <button id="tabSiswaBtn" class="nav-tab" onclick="switchMode('siswa')">🎒 Portal Siswa</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="main-container">
+
+    <!-- ============================================================
+         1. DASHBOARD GURU
+         ============================================================ -->
+    <section id="guruView" class="view-section active">
+
+      <!-- 4 KPI CARDS -->
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <!-- GRAFIK BATANG 9 MAPEL (PURE CSS) -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📈 Grafik Rata-Rata Nilai per Mata Pelajaran (ASAS 1)</h2>
+            <p class="card-desc">Visualisasi capaian 31 siswa Kelas 6 pada 9 mata pelajaran · Acuan Buku SIBI Kurikulum Merdeka</p>
+          </div>
+          <a href="https://buku.kemendikdasmen.go.id/katalog/buku-kurikulum-merdeka" target="_blank" class="btn btn-outline btn-sm">
+            📚 Katalog Buku SIBI
+          </a>
+        </div>
+        <div id="barChartWrap" class="chart-wrap"></div>
+        <div id="barChartLabels" class="chart-labels"></div>
+      </div>
+
+      <!-- TABEL 31 SISWA -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📋 Daftar Siswa & Program Belajar Personalisasi (31 Siswa)</h2>
+            <p class="card-desc">Wali Kelas: <strong>Bayu Prabowo, S.I.Kom., S.Pd.</strong> · Klik <em>Program</em> untuk detail, edit NISN/WA, ekspor Docs (.doc), atau kirim WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input type="text" id="searchInput" class="input" style="flex:1; min-width:220px;" placeholder="🔍 Cari nama siswa atau NISN..." oninput="renderTable()" />
+          <select id="statusFilter" class="select" onchange="renderTable()">
+            <option value="all">Semua Status Prioritas</option>
+            <option value="intervensi">Perlu Intervensi (&lt;70)</option>
+            <option value="penguatan">Perlu Penguatan (70–79)</option>
+            <option value="pengayaan">Pengayaan (≥80)</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="text-center" style="width:45px;">No</th>
+                <th>Nama Siswa</th>
+                <th>NISN</th>
+                <th class="text-center">Rata-rata</th>
+                <th>Status Prioritas</th>
+                <th>Mapel Prioritas (Terendah)</th>
+                <th class="text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. KEMITRAAN ORTU
+         ============================================================ -->
+    <section id="kemitraanView" class="view-section">
+
+      <div class="hero-banner">
+        <div>
+          <span class="hero-tag">Pola Kerja Sama Rumah</span>
+          <h2 style="font-size:1.5rem; font-weight:800;">Kemitraan Guru – Orang Tua – Siswa</h2>
+          <p style="font-size:0.88rem; color:#dbeafe; margin-top:4px;">Kelas 6 SD Negeri Jambu 01 · Wali Kelas: <strong>Bayu Prabowo, S.I.Kom., S.Pd.</strong></p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button onclick="openPrintAgreementModal()" class="btn btn-warning">📝 Cetak Kesepakatan (A4)</button>
+          <button onclick="openPrintCardsModal()" class="btn btn-outline" style="color:#1e3a8a;">🪪 Cetak Kartu Login NISN</button>
+        </div>
+      </div>
+
+      <!-- MODEL 3 PERAN -->
+      <div class="grid-3">
+        <div class="role-card">
+          <div class="role-icon" style="background:#eff6ff; color:#1e3a8a;">👨‍🏫</div>
+          <h3 style="font-size:1rem; font-weight:800; color:#1e3a8a;">1. Guru (Fasilitator & Analis)</h3>
+          <p style="font-size:0.84rem; color:#475569; margin-top:8px;">
+            Memilih 1–2 Tujuan Pembelajaran (TP) prioritas dari Buku SIBI di aplikasi SIPEMBELAS, mengirim misi singkat lewat WA/Docs, serta memberi apresiasi atas usaha siswa di kelas.
+          </p>
+        </div>
+        <div class="role-card">
+          <div class="role-icon" style="background:#ecfdf5; color:#059669;">🎒</div>
+          <h3 style="font-size:1rem; font-weight:800; color:#065f46;">2. Siswa (Eksekutor Mandiri)</h3>
+          <p style="font-size:0.84rem; color:#475569; margin-top:8px;">
+            Login ke Portal Siswa menggunakan NISN, mengerjakan misi ringan 15–20 menit/hari sesuai buku SIBI, mencentang progresnya sendiri, dan menandai bagian yang masih membingungkan.
+          </p>
+        </div>
+        <div class="role-card">
+          <div class="role-icon" style="background:#fffbeb; color:#d97706;">👨‍👩‍👧</div>
+          <h3 style="font-size:1rem; font-weight:800; color:#92400e;">3. Orang Tua (Pendamping & Apresiator)</h3>
+          <p style="font-size:0.84rem; color:#475569; margin-top:8px;">
+            Tidak perlu menggantikan peran guru mengajar materi sulit. Cukup sediakan waktu tenang 20 menit, beri pujian atas usaha anak, dan kirim balasan singkat (1/2/3) ke guru.
+          </p>
+        </div>
+      </div>
+
+      <!-- TABEL RITME MINGGUAN -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📅 Ritme Mingguan "20 Menit Sehari" (Anti-Stres)</h2>
+            <p class="card-desc">Pola konsisten yang ringan untuk anak dan orang tua yang sibuk bekerja.</p>
+          </div>
+          <a href="https://buku.kemendikdasmen.go.id/katalog/buku-kurikulum-merdeka" target="_blank" class="btn btn-outline btn-sm">📚 Buka Katalog SIBI</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:150px;">Hari</th>
+                <th>Aktivitas Utama di Rumah</th>
+                <th>Peran Orang Tua</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-bold" style="color:var(--primary);">Senin</td>
+                <td>Guru mengirim misi mingguan (via WA/Docs) berisi NISN & Bab Buku SIBI.</td>
+                <td>Membuka pesan WA dan menyepakati jam belajar pilihan bersama anak.</td>
+              </tr>
+              <tr>
+                <td class="font-bold" style="color:var(--primary);">Selasa – Kamis</td>
+                <td>Anak mengerjakan 1 misi singkat per hari (15–20 menit) dan mencentang di Portal Siswa.</td>
+                <td>Menjadi <em>timekeeper</em> & memberi semangat. Cukup minta anak menandai soal yang bingung.</td>
+              </tr>
+              <tr>
+                <td class="font-bold" style="color:var(--primary);">Jumat</td>
+                <td>Refleksi & Validasi ringan di rumah melalui Portal Siswa atau WhatsApp.</td>
+                <td>Tanyakan: <em>"Bagian mana yang paling seru/susah?"</em> lalu kirim Balas Cepat (1/2/3).</td>
+              </tr>
+              <tr>
+                <td class="font-bold" style="color:var(--primary);">Sabtu / Senin</td>
+                <td>Guru mengecek checklist & membahas bagian yang ditandai bingung di kelas.</td>
+                <td>Menerima apresiasi dan umpan balik perkembangan belajar anak dari guru.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- REKAP VALIDASI ORANG TUA -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">✅ Rekap Validasi Orang Tua (Browser Lokal)</h2>
+            <p class="card-desc">Status laporan mingguan yang telah diisi orang tua melalui Portal Siswa (Login NISN).</p>
+          </div>
+        </div>
+        <div id="parentValidationSummary" class="grid-4"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. PORTAL SISWA (LOGIN NISN)
+         ============================================================ -->
+    <section id="siswaView" class="view-section">
+      <!-- FORM LOGIN -->
+      <div id="studentLoginCard" class="login-box">
+        <div style="font-size:44px; margin-bottom:8px;">🔐</div>
+        <h2 style="font-size:1.3rem; font-weight:800; color:var(--primary);">Portal Belajar Siswa</h2>
+        <p style="font-size:0.84rem; color:var(--text-subtle); margin-top:4px; margin-bottom:18px;">
+          Masukkan <strong>NISN</strong> kamu untuk membuka misi belajar rumah sesuai hasil ASAS 1 & Buku SIBI.
+        </p>
+        <input id="nisnLoginInput" type="text" class="input font-mono" style="width:100%; text-align:center; font-size:1.05rem; letter-spacing:1px; margin-bottom:10px;" placeholder="Contoh: 0140000001" onkeydown="if(event.key==='Enter') loginStudent()" />
+        <button onclick="loginStudent()" class="btn btn-primary" style="width:100%; padding:11px; font-size:0.92rem;">Masuk ke Misi Belajar</button>
+        <p id="loginErrorMsg" style="font-size:0.78rem; color:var(--danger); margin-top:10px; display:none;"></p>
+        <p style="font-size:0.74rem; color:var(--text-subtle); margin-top:14px;">
+          NISN default: <span class="font-mono">0140000001</span> s.d. <span class="font-mono">0140000031</span>
+        </p>
+      </div>
+
+      <!-- KONTEN PORTAL SETELAH LOGIN -->
+      <div id="studentPortalContent" style="display:none;"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL (DETAIL SISWA / CETAK) ==================== -->
+  <div id="studentModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-dialog" id="studentModalContent"></div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="app-footer no-print">
+    <strong>SIPEMBELAS</strong> — Sistem Pengembangan Kemampuan Siswa & Program Belajar Rumah · SD Negeri Jambu 01 (Kelas 6, T.A. 2026/2027) · Wali Kelas: <strong>Bayu Prabowo, S.I.Kom., S.Pd.</strong>
+  </footer>
+
+  <!-- =========================================================================
+       JAVASCRIPT LOGIC (100% SELF-CONTAINED)
+       ========================================================================= -->
+  <script>
+    // 1. MATA PELAJARAN & REFERENSI BUKU SIBI KURIKULUM MERDEKA KELAS VI
+    const SUBJECTS = [
+      { key: 'bindo', label: 'B. Indonesia', full: 'Bahasa Indonesia', book: 'Anak-Anak yang Mengubah Dunia (Bab 1–4)', tp: 'Mengidentifikasi ide pokok, membedakan fakta-opini, dan menulis teks persuasi/laporan singkat.' },
+      { key: 'mtk', label: 'Matematika', full: 'Matematika', book: 'Matematika SD/MI Kelas VI (Bab 1–2)', tp: 'Operasi hitung pecahan & desimal serta menyelesaikan masalah rasio sehari-hari.' },
+      { key: 'pancasila', label: 'Pancasila', full: 'Pendidikan Pancasila', book: 'Pendidikan Pancasila Kelas VI (Bab 1–4)', tp: 'Pengamalan nilai Pancasila, norma hak & kewajiban, serta praktik musyawarah.' },
+      { key: 'tembang', label: 'Tembang Jawa', full: 'Tembang Jawa', book: 'Muatan Lokal Bahasa Jawa (Tembang Macapat)', tp: 'Memahami guru gatra, guru wilangan, guru lagu, dan isi tembang Macapat.' },
+      { key: 'ipas', label: 'IPAS', full: 'IPAS', book: 'IPAS Kelas VI Edisi Revisi (Bab 1–4)', tp: 'Sistem gerak tubuh, sejarah kemerdekaan, letak benua dunia, dan kerja sama global.' },
+      { key: 'bjawa', label: 'B. Jawa', full: 'Bahasa Jawa', book: 'Muatan Lokal Bahasa Jawa (Unggah-Ungguh)', tp: 'Memahami teks geguritan/cerita serta menerapkan basa ngoko–krama.' },
+      { key: 'bing', label: 'B. Inggris', full: 'Bahasa Inggris', book: 'My Next Words Grade 6 (Unit 1–5)', tp: 'Menggunakan simple past tense dan menceritakan perasaan/kegiatan lampau.' },
+      { key: 'kka', label: 'KKA', full: 'KKA (Koding & AI)', book: 'Modul Koding & Kecerdasan Artifisial', tp: 'Logika algoritma dasar (unplugged coding), percabangan, dan etika penggunaan AI.' },
+      { key: 'pjok', label: 'PJOK', full: 'PJOK', book: 'Buku Panduan PJOK Kelas VI', tp: 'Variasi & kombinasi gerak dasar permainan bola serta kebugaran jasmani.' }
+    ];
+
+    // 2. DATA 31 SISWA KELAS 6 SD NEGERI JAMBU 01 (NILAI ASAS 1)
+    const RAW_STUDENTS = [
+      { no: 1, nama: 'ACHMAD AMIR MUQOWWAM', scores: { bindo: 78, mtk: 68, pancasila: 80, tembang: 74, ipas: 72, bjawa: 75, bing: 70, kka: 76, pjok: 82 } },
+      { no: 2, nama: 'ACHMAD DAVINTYA', scores: { bindo: 74, mtk: 62, pancasila: 76, tembang: 70, ipas: 68, bjawa: 72, bing: 65, kka: 74, pjok: 80 } },
+      { no: 3, nama: 'AFIA KHASANAH', scores: { bindo: 86, mtk: 82, pancasila: 88, tembang: 84, ipas: 85, bjawa: 83, bing: 80, kka: 84, pjok: 86 } },
+      { no: 4, nama: 'AFNAN YUSUF AL KHALIFI', scores: { bindo: 80, mtk: 76, pancasila: 82, tembang: 78, ipas: 79, bjawa: 77, bing: 74, kka: 82, pjok: 85 } },
+      { no: 5, nama: 'ANINDITA KHAIRINNISWA HUMAIRA PUTRI', scores: { bindo: 88, mtk: 84, pancasila: 90, tembang: 85, ipas: 86, bjawa: 84, bing: 82, kka: 86, pjok: 88 } },
+      { no: 6, nama: 'ANNIDA NURSYIFA', scores: { bindo: 84, mtk: 78, pancasila: 85, tembang: 80, ipas: 81, bjawa: 80, bing: 76, kka: 80, pjok: 84 } },
+      { no: 7, nama: 'ARSRI RANIA SALSABILLA', scores: { bindo: 82, mtk: 75, pancasila: 84, tembang: 79, ipas: 80, bjawa: 78, bing: 75, kka: 79, pjok: 83 } },
+      { no: 8, nama: 'CHIKA RIZKUNA KARTIKA', scores: { bindo: 79, mtk: 71, pancasila: 80, tembang: 76, ipas: 75, bjawa: 74, bing: 72, kka: 76, pjok: 81 } },
+      { no: 9, nama: 'DESFELLIN NAURA NEYZHAFIRA', scores: { bindo: 85, mtk: 80, pancasila: 86, tembang: 82, ipas: 83, bjawa: 81, bing: 79, kka: 82, pjok: 85 } },
+      { no: 10, nama: 'EMILLIA PUTRI AISYAH', scores: { bindo: 76, mtk: 69, pancasila: 78, tembang: 74, ipas: 73, bjawa: 75, bing: 68, kka: 75, pjok: 80 } },
+      { no: 11, nama: 'ERICA ERLYN RAMADHANI', scores: { bindo: 81, mtk: 74, pancasila: 82, tembang: 77, ipas: 78, bjawa: 76, bing: 74, kka: 78, pjok: 82 } },
+      { no: 12, nama: 'FRISKA ANNISA PRATAMA', scores: { bindo: 83, mtk: 77, pancasila: 84, tembang: 80, ipas: 80, bjawa: 79, bing: 76, kka: 81, pjok: 84 } },
+      { no: 13, nama: 'GALIH ENDAR UTOMO', scores: { bindo: 72, mtk: 64, pancasila: 75, tembang: 69, ipas: 70, bjawa: 71, bing: 64, kka: 73, pjok: 82 } },
+      { no: 14, nama: 'GISELLA RASYFA ALIF', scores: { bindo: 87, mtk: 83, pancasila: 88, tembang: 84, ipas: 84, bjawa: 82, bing: 81, kka: 85, pjok: 86 } },
+      { no: 15, nama: 'HALIMAH SALSABILA AZSYAHRA', scores: { bindo: 82, mtk: 76, pancasila: 83, tembang: 79, ipas: 79, bjawa: 78, bing: 75, kka: 79, pjok: 83 } },
+      { no: 16, nama: 'ILYAS IZZAN RINALDI', scores: { bindo: 75, mtk: 66, pancasila: 76, tembang: 70, ipas: 71, bjawa: 72, bing: 66, kka: 78, pjok: 84 } },
+      { no: 17, nama: 'KAMILIA HALWA BATRISYIA', scores: { bindo: 86, mtk: 81, pancasila: 87, tembang: 83, ipas: 83, bjawa: 82, bing: 80, kka: 83, pjok: 85 } },
+      { no: 18, nama: 'KHAFIDZA FAUZAN NUR AZKIA', scores: { bindo: 77, mtk: 70, pancasila: 79, tembang: 75, ipas: 74, bjawa: 74, bing: 71, kka: 77, pjok: 81 } },
+      { no: 19, nama: 'MARVIN JAVIER YUDISTI', scores: { bindo: 73, mtk: 65, pancasila: 74, tembang: 68, ipas: 69, bjawa: 70, bing: 66, kka: 75, pjok: 82 } },
+      { no: 20, nama: 'MAULANA ARYA ARDIANSYAH', scores: { bindo: 70, mtk: 60, pancasila: 72, tembang: 66, ipas: 67, bjawa: 68, bing: 62, kka: 70, pjok: 80 } },
+      { no: 21, nama: 'MUHAMAD NUR RAMADHAN', scores: { bindo: 71, mtk: 63, pancasila: 73, tembang: 67, ipas: 68, bjawa: 69, bing: 63, kka: 72, pjok: 81 } },
+      { no: 22, nama: 'MUHAMMAD HAIKAL BUDIONO', scores: { bindo: 74, mtk: 67, pancasila: 76, tembang: 71, ipas: 72, bjawa: 72, bing: 68, kka: 74, pjok: 83 } },
+      { no: 23, nama: 'MUHAMMAD AL KAUTSAR J A', scores: { bindo: 79, mtk: 73, pancasila: 80, tembang: 75, ipas: 76, bjawa: 74, bing: 72, kka: 78, pjok: 84 } },
+      { no: 24, nama: 'NADIRA AMALIA SALSABILLA', scores: { bindo: 85, mtk: 79, pancasila: 86, tembang: 82, ipas: 82, bjawa: 81, bing: 78, kka: 83, pjok: 85 } },
+      { no: 25, nama: 'QUEENA NAILA ELVINA', scores: { bindo: 89, mtk: 86, pancasila: 90, tembang: 86, ipas: 87, bjawa: 85, bing: 84, kka: 88, pjok: 88 } },
+      { no: 26, nama: 'RAGA DWI SAPUTRA', scores: { bindo: 72, mtk: 64, pancasila: 74, tembang: 68, ipas: 69, bjawa: 70, bing: 65, kka: 72, pjok: 83 } },
+      { no: 27, nama: 'RISMA OKTA VIOLA', scores: { bindo: 80, mtk: 74, pancasila: 81, tembang: 77, ipas: 77, bjawa: 76, bing: 73, kka: 78, pjok: 82 } },
+      { no: 28, nama: 'RIZKI DARMAWANTI PUTRI', scores: { bindo: 81, mtk: 75, pancasila: 82, tembang: 78, ipas: 78, bjawa: 77, bing: 74, kka: 79, pjok: 83 } },
+      { no: 29, nama: 'SABRINA SUHAILA TAHYA', scores: { bindo: 84, mtk: 78, pancasila: 85, tembang: 81, ipas: 81, bjawa: 80, bing: 77, kka: 82, pjok: 85 } },
+      { no: 30, nama: 'SAFA AISATUN KHASANAH', scores: { bindo: 83, mtk: 77, pancasila: 84, tembang: 80, ipas: 80, bjawa: 79, bing: 76, kka: 81, pjok: 84 } },
+      { no: 31, nama: 'SELVIA SAFITRI', scores: { bindo: 78, mtk: 72, pancasila: 79, tembang: 75, ipas: 75, bjawa: 74, bing: 71, kka: 76, pjok: 82 } }
+    ];
+
+    // 3. LOCALSTORAGE HELPERS
+    const LS_META_KEY = 'sipembelas_jambu01_meta_v2';
+    const LS_TASKS_KEY = 'sipembelas_jambu01_tasks_v2';
+    const LS_PARENT_KEY = 'sipembelas_jambu01_parent_v2';
+
+    function loadJSON(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) || fallback; }
+      catch { return fallback; }
+    }
+    function saveJSON(key, data) {
+      try { localStorage.setItem(key, JSON.stringify(data)); } catch {}
+    }
+
+    let studentMeta = loadJSON(LS_META_KEY, {});
+    let studentTasks = loadJSON(LS_TASKS_KEY, {});
+    let parentVals = loadJSON(LS_PARENT_KEY, {});
+    let loggedInNo = null;
+
+    function defaultNISN(no) {
+      return '014' + String(no).padStart(7, '0');
+    }
+
+    function getStudents() {
+      return RAW_STUDENTS.map(raw => {
+        const meta = studentMeta[raw.no] || {};
+        const vals = SUBJECTS.map(s => raw.scores[s.key]);
+        const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+        const sorted = SUBJECTS.map(s => ({ ...s, score: raw.scores[s.key] })).sort((a, b) => a.score - b.score);
+        let statusKey = 'penguatan', statusLabel = 'Penguatan', badgeClass = 'badge-warning';
+        if (avg < 70) { statusKey = 'intervensi'; statusLabel = 'Intervensi'; badgeClass = 'badge-danger'; }
+        else if (avg >= 80) { statusKey = 'pengayaan'; statusLabel = 'Pengayaan'; badgeClass = 'badge-success'; }
+        return {
+          ...raw,
+          nisn: meta.nisn || defaultNISN(raw.no),
+          wa: meta.wa || '',
+          avg,
+          statusKey,
+          statusLabel,
+          badgeClass,
+          priorities: sorted.slice(0, 3)
+        };
+      });
+    }
+
+    function generateWeeklyPlan(st) {
+      const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
+      const picks = [st.priorities[0], st.priorities[1], st.priorities[2], st.priorities[0], st.priorities[1]];
+      return days.map((day, idx) => {
+        const subj = picks[idx];
+        let level = 'Penguatan', desc = '';
+        if (subj.score < 70) {
+          level = 'Intervensi';
+          desc = `Pelajari ulang konsep dasar pada buku "${subj.book}". Kerjakan 3 soal latihan paling mudah dengan didampingi orang tua (15–20 menit).`;
+        } else if (subj.score < 80) {
+          level = 'Penguatan';
+          desc = `Ulas kembali materi "${subj.book}". Selesaikan 4 soal penerapan sehari-hari lalu tandai nomor yang masih membingungkan.`;
+        } else {
+          level = 'Pengayaan';
+          desc = `Buat ringkasan singkat / contoh soal sendiri dari "${subj.book}" dan ceritakan hasilnya kepada orang tua (tantangan mandiri).`;
+        }
+        return { key: `${subj.key}_${idx}`, day, mapel: subj.full, book: subj.book, tp: subj.tp, score: subj.score, level, desc };
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    // 4. NAVIGASI TAB
+    function switchMode(mode) {
+      const views = { guru: 'guruView', kemitraan: 'kemitraanView', siswa: 'siswaView' };
+      const tabs = { guru: 'tabGuruBtn', kemitraan: 'tabKemitraanBtn', siswa: 'tabSiswaBtn' };
+      Object.keys(views).forEach(k => {
+        document.getElementById(views[k]).classList.toggle('active', k === mode);
+        document.getElementById(tabs[k]).classList.toggle('active', k === mode);
+      });
+      if (mode === 'kemitraan') renderParentSummary();
+    }
+
+    // 5. DASHBOARD GURU (KPI, GRAFIK, TABEL)
+    function renderDashboard() {
+      const students = getStudents();
+      const total = students.length;
+      const classAvg = students.reduce((a, s) => a + s.avg, 0) / total;
+      const countIntervensi = students.filter(s => s.avg < 70).length;
+      const countPengayaan = students.filter(s => s.avg >= 80).length;
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Total Siswa</div>
+          <div class="kpi-value">${total}</div>
+          <div class="kpi-note">Kelas 6 · SD Negeri Jambu 01</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Rata-rata Kelas</div>
+          <div class="kpi-value">${classAvg.toFixed(1)}</div>
+          <div class="kpi-note">Hasil ASAS 1 (9 Mata Pelajaran)</div>
+        </div>
+        <div class="kpi-card danger">
+          <div class="kpi-label">Perlu Intervensi (&lt;70)</div>
+          <div class="kpi-value" style="color:var(--danger);">${countIntervensi}</div>
+          <div class="kpi-note">Prioritas pendampingan intensif</div>
+        </div>
+        <div class="kpi-card success">
+          <div class="kpi-label">Pengayaan (≥80)</div>
+          <div class="kpi-value" style="color:var(--success);">${countPengayaan}</div>
+          <div class="kpi-note">Siap tantangan & tutor sebaya</div>
+        </div>
+      `;
+
+      // Grafik Batang CSS
+      const barsHtml = [];
+      const labelsHtml = [];
+      SUBJECTS.forEach(subj => {
+        const avg = students.reduce((a, s) => a + s.scores[subj.key], 0) / total;
+        const pct = Math.max(8, Math.min(100, avg));
+        const cls = avg < 72 ? 'low' : avg < 78 ? 'mid' : 'high';
+        barsHtml.push(`
+          <div class="bar-col" title="${subj.full}: ${avg.toFixed(1)}">
+            <div class="bar-val">${avg.toFixed(1)}</div>
+            <div class="bar-track">
+              <div class="bar-fill ${cls}" style="height:${pct}%;"></div>
+            </div>
+          </div>
+        `);
+        labelsHtml.push(`<div class="bar-label">${subj.label}</div>`);
+      });
+      document.getElementById('barChartWrap').innerHTML = barsHtml.join('');
+      document.getElementById('barChartLabels').innerHTML = labelsHtml.join('');
+
+      renderTable();
+    }
+
+    function renderTable() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const filter = document.getElementById('statusFilter').value;
+      const list = getStudents().filter(s => {
+        const matchQ = s.nama.toLowerCase().includes(q) || s.nisn.toLowerCase().includes(q);
+        const matchF = filter === 'all' || s.statusKey === filter;
+        return matchQ && matchF;
+      });
+
+      const tbody = document.getElementById('studentTableBody');
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center" style="padding:24px; color:var(--text-subtle);">Tidak ada siswa yang sesuai pencarian.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(s => `
+        <tr>
+          <td class="text-center font-bold">${s.no}</td>
+          <td class="font-bold">${s.nama}</td>
+          <td class="font-mono" style="font-size:0.8rem;">${s.nisn}</td>
+          <td class="text-center font-bold" style="color:var(--primary);">${s.avg.toFixed(1)}</td>
+          <td><span class="badge ${s.badgeClass}">${s.statusLabel}</span></td>
+          <td style="font-size:0.78rem; color:var(--text-muted);">
+            ${s.priorities.slice(0, 2).map(p => `${p.label} (${p.score})`).join(', ')}
+          </td>
+          <td class="text-center" style="white-space:nowrap;">
+            <button onclick="openStudentModal(${s.no})" class="btn btn-primary btn-sm">Program</button>
+            <button onclick="exportDocs(${s.no})" class="btn btn-outline btn-sm">Docs</button>
+            <button onclick="sendWhatsApp(${s.no})" class="btn btn-success btn-sm">WA</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // 6. MODAL DETAIL PROGRAM SISWA
+    function openStudentModal(no) {
+      const s = getStudents().find(x => x.no === no);
+      if (!s) return;
+      const plan = generateWeeklyPlan(s);
+
+      document.getElementById('studentModalContent').innerHTML = `
+        <div class="modal-header no-print">
+          <div>
+            <div style="font-size:0.72rem; opacity:0.85;">Program Belajar Personalisasi (Acuan Buku SIBI)</div>
+            <h3 style="font-size:1.1rem; font-weight:800;">${s.nama}</h3>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button onclick="exportDocs(${s.no})" class="btn btn-outline btn-sm">📄 Unduh Docs</button>
+            <button onclick="sendWhatsApp(${s.no})" class="btn btn-success btn-sm">💬 Kirim WA</button>
+            <button onclick="window.print()" class="btn btn-warning btn-sm">🖨️ Cetak A4</button>
+            <button onclick="closeModal()" class="btn btn-outline btn-sm">✕</button>
+          </div>
+        </div>
+        <div class="modal-body">
+          <div class="print-only" style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:10px; margin-bottom:16px;">
+            <h2 style="font-size:16px; font-weight:800;">SD NEGERI JAMBU 01</h2>
+            <p style="font-size:12px;">Program Belajar Rumah Pasca-ASAS 1 · Kelas 6 · T.A. 2026/2027</p>
+          </div>
+
+          <div class="grid-2 no-print" style="margin-bottom:16px; background:#f8fafc; padding:14px; border-radius:10px; border:1px solid var(--border);">
+            <div>
+              <label style="font-size:0.75rem; font-weight:700; display:block; margin-bottom:4px;">NISN Siswa (Login Portal)</label>
+              <input id="editNisn" type="text" class="input font-mono" style="width:100%;" value="${s.nisn}" />
+            </div>
+            <div>
+              <label style="font-size:0.75rem; font-weight:700; display:block; margin-bottom:4px;">No. WhatsApp Orang Tua (cth: 6281234567890)</label>
+              <div style="display:flex; gap:6px;">
+                <input id="editWa" type="text" class="input" style="flex:1;" value="${s.wa}" placeholder="0812xxxxxxxx" />
+                <button onclick="saveMeta(${s.no})" class="btn btn-dark btn-sm">Simpan</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+            <div>
+              <strong style="color:var(--primary);">Rata-rata ASAS 1: ${s.avg.toFixed(1)}</strong>
+              <span class="badge ${s.badgeClass}" style="margin-left:6px;">${s.statusLabel}</span>
+            </div>
+            <div style="font-size:0.78rem; color:var(--text-subtle);">NISN: <strong class="font-mono">${s.nisn}</strong></div>
+          </div>
+
+          <h4 style="font-size:0.9rem; font-weight:800; color:var(--primary); margin-bottom:8px;">A. Rincian Nilai 9 Mata Pelajaran</h4>
+          <div class="table-wrap" style="margin-bottom:16px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mata Pelajaran</th>
+                  <th class="text-center">Nilai</th>
+                  <th>Status</th>
+                  <th>Referensi Buku SIBI</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${SUBJECTS.map(sub => {
+                  const sc = s.scores[sub.key];
+                  const b = sc < 70 ? '<span class="badge badge-danger">Intervensi</span>' : sc < 80 ? '<span class="badge badge-warning">Penguatan</span>' : '<span class="badge badge-success">Pengayaan</span>';
+                  return `<tr><td class="font-bold">${sub.full}</td><td class="text-center font-bold">${sc}</td><td>${b}</td><td style="font-size:0.78rem;">${sub.book}</td></tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <h4 style="font-size:0.9rem; font-weight:800; color:var(--primary); margin-bottom:8px;">B. Jadwal Misi Belajar Rumah (Senin – Jumat, 20 Menit/Hari)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:90px;">Hari</th>
+                  <th style="width:140px;">Fokus Mapel</th>
+                  <th>Misi & Tujuan Pembelajaran (Buku SIBI)</th>
+                  <th class="text-center print-only" style="width:70px;">Paraf</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${plan.map(p => `
+                  <tr>
+                    <td class="font-bold">${p.day}</td>
+                    <td><strong>${p.mapel}</strong><br/><span style="font-size:0.72rem; color:var(--text-subtle);">${p.level}</span></td>
+                    <td style="font-size:0.8rem;">${p.desc}<br/><span style="color:var(--primary); font-size:0.72rem;"><em>TP: ${p.tp}</em></span></td>
+                    <td class="print-only text-center">☐</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="print-only" style="margin-top:32px;">
+            <table style="border:none;">
+              <tr>
+                <td style="border:none; text-align:center; width:33%;">Orang Tua / Wali,<br/><br/><br/><u>( .......................... )</u></td>
+                <td style="border:none; text-align:center; width:33%;">Peserta Didik,<br/><br/><br/><u>${s.nama}</u></td>
+                <td style="border:none; text-align:center; width:34%;">Jambu, Desember 2026<br/>Wali Kelas 6,<br/><br/><br/><u>Bayu Prabowo, S.I.Kom., S.Pd.</u></td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      `;
+      document.getElementById('studentModal').classList.add('open');
+    }
+
+    function saveMeta(no) {
+      const nisn = (document.getElementById('editNisn').value || '').trim();
+      const wa = (document.getElementById('editWa').value || '').trim();
+      studentMeta[no] = { nisn: nisn || defaultNISN(no), wa };
+      saveJSON(LS_META_KEY, studentMeta);
+      showToast('NISN & No. WhatsApp berhasil disimpan.');
+      renderTable();
+    }
+
+    function closeModal() {
+      document.getElementById('studentModal').classList.remove('open');
+    }
+
+    // 7. EKSPOR DOCS (.doc)
+    function exportDocs(no) {
+      const s = getStudents().find(x => x.no === no);
+      if (!s) return;
+      const plan = generateWeeklyPlan(s);
+      const html = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+        <head><meta charset="utf-8"><style>
+          body { font-family: Arial, sans-serif; font-size: 11pt; }
+          table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+          th, td { border: 1px solid #333; padding: 6px 8px; text-align: left; font-size: 10pt; }
+          th { background: #e2e8f0; }
+        </style></head>
+        <body>
+          <div style="text-align:center; border-bottom:2px solid #1e3a8a; padding-bottom:8px;">
+            <h2 style="margin:0; color:#1e3a8a;">SD NEGERI JAMBU 01</h2>
+            <p style="margin:2px 0;">PROGRAM BELAJAR RUMAH PASCA-ASAS 1 (SIPEMBELAS)</p>
+            <p style="margin:0; font-size:9.5pt;">Kelas 6 · Tahun Ajaran 2026/2027 · Wali Kelas: Bayu Prabowo, S.I.Kom., S.Pd.</p>
+          </div>
+          <p><b>Nama Siswa:</b> ${s.nama} &nbsp;|&nbsp; <b>NISN:</b> ${s.nisn} &nbsp;|&nbsp; <b>Rata-rata:</b> ${s.avg.toFixed(1)} (${s.statusLabel})</p>
+          <h3>A. Rincian Nilai ASAS 1</h3>
+          <table>
+            <tr><th>Mata Pelajaran</th><th>Nilai</th><th>Referensi Buku SIBI</th></tr>
+            ${SUBJECTS.map(sub => `<tr><td>${sub.full}</td><td>${s.scores[sub.key]}</td><td>${sub.book}</td></tr>`).join('')}
+          </table>
+          <h3>B. Jadwal Program Belajar Rumah (Senin–Jumat, 20 Menit/Hari)</h3>
+          <table>
+            <tr><th>Hari</th><th>Mapel</th><th>Misi Belajar (Acuan Buku SIBI)</th><th>Paraf Ortu</th></tr>
+            ${plan.map(p => `<tr><td><b>${p.day}</b></td><td>${p.mapel} (${p.level})</td><td>${p.desc}</td><td></td></tr>`).join('')}
+          </table>
+          <p style="font-size:9pt;">Katalog Buku SIBI: https://buku.kemendikdasmen.go.id/katalog/buku-kurikulum-merdeka</p>
+          <br/><br/>
+          <table style="border:none;">
+            <tr>
+              <td style="border:none; text-align:center;">Mengetahui,<br/>Orang Tua / Wali<br/><br/><br/><u>( ........................ )</u></td>
+              <td style="border:none; text-align:center;">Peserta Didik,<br/>Kelas 6<br/><br/><br/><u>${s.nama}</u></td>
+              <td style="border:none; text-align:center;">Jambu, Desember 2026<br/>Wali Kelas 6<br/><br/><br/><u>Bayu Prabowo, S.I.Kom., S.Pd.</u></td>
+            </tr>
+          </table>
+        </body></html>
+      `;
+      const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Program_Belajar_${s.nama.replace(/\s+/g, '_')}.doc`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Dokumen .doc berhasil diunduh!');
+    }
+
+    // 8. KIRIM WHATSAPP (BALAS CEPAT 1/2/3)
+    function sendWhatsApp(no) {
+      const s = getStudents().find(x => x.no === no);
+      if (!s) return;
+      let phone = (s.wa || '').replace(/\D/g, '');
+      if (phone.startsWith('0')) phone = '62' + phone.slice(1);
+      const plan = generateWeeklyPlan(s);
+      const msg =
+`Assalamu'alaikum / Salam sejahtera Bapak/Ibu Orang Tua/Wali dari:
+*${s.nama}* (Kelas 6 SD Negeri Jambu 01)
+
+Ringkasan hasil *ASAS 1 T.A. 2026/2027*:
+• Rata-rata Nilai: *${s.avg.toFixed(1)}* (${s.statusLabel})
+• Prioritas Utama: *${s.priorities.slice(0, 2).map(p => `${p.label} (${p.score})`).join(', ')}*
+
+*Ritme Ringan Belajar Rumah (Selasa–Kamis, 15–20 menit/hari):*
+${plan.slice(0, 3).map(p => `- *${p.day} (${p.mapel}):* ${p.desc}`).join('\n')}
+
+📚 Katalog Buku SIBI:
+https://buku.kemendikdasmen.go.id/katalog/buku-kurikulum-merdeka
+
+🔑 Login Portal Siswa SIPEMBELAS:
+• *NISN:* ${s.nisn}
+
+*Format Balas Cepat (Cukup Ketik Angka):*
+1️⃣ Sudah selesai mandiri & semangat
+2️⃣ Selesai, tapi perlu bantuan di bagian tertentu
+3️⃣ Belum selesai karena ada kendala di rumah
+
+Terima kasih atas kerja samanya.
+_Bayu Prabowo, S.I.Kom., S.Pd. — Wali Kelas 6 SD Negeri Jambu 01_`;
+
+      const url = phone
+        ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+      showToast('Membuka WhatsApp untuk ' + s.nama);
+    }
+
+    // 9. CETAK KESEPAKATAN (A4) & KARTU LOGIN NISN (31 SISWA)
+    function openPrintAgreementModal() {
+      document.getElementById('studentModalContent').innerHTML = `
+        <div class="modal-header no-print">
+          <h3 style="font-size:1rem; font-weight:800;">Lembar Kesepakatan Belajar Rumah (A4)</h3>
+          <div style="display:flex; gap:6px;">
+            <button onclick="window.print()" class="btn btn-warning btn-sm">🖨️ Cetak / PDF</button>
+            <button onclick="closeModal()" class="btn btn-outline btn-sm">✕</button>
+          </div>
+        </div>
+        <div class="modal-body" style="padding:32px;">
+          <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:12px; margin-bottom:20px;">
+            <h2 style="font-size:18px; font-weight:800;">SD NEGERI JAMBU 01</h2>
+            <p style="font-size:13px; font-weight:700;">LEMBAR KESEPAKATAN BELAJAR RUMAH (PROGRAM SIPEMBELAS)</p>
+            <p style="font-size:12px; color:#475569;">Kelas 6 · Tahun Ajaran 2026/2027</p>
+          </div>
+          <p style="font-size:13px; line-height:1.7; margin-bottom:16px;">
+            Kami berkomitmen membangun kerja sama hangat selama <strong>20 menit sehari</strong> di rumah guna mendukung pengembangan kemampuan belajar pasca-ASAS 1 berdasarkan Buku Teks Kurikulum Merdeka (SIBI Kemendikdasmen).
+          </p>
+          <div style="border:1px solid #cbd5e1; border-radius:10px; padding:18px; font-size:13px; line-height:2; background:#f8fafc;">
+            <div><strong>1. Nama Siswa / NISN:</strong> _____________________________________________</div>
+            <div><strong>2. Jam Belajar Pilihan Keluarga:</strong> Pukul ________ s.d. ________ WIB (Senin–Jumat)</div>
+            <div><strong>3. Aturan Fokus di Rumah:</strong> Tidak bermain gawai/TV selain untuk membuka Portal SIPEMBELAS atau e-book SIBI selama 20 menit waktu belajar.</div>
+            <div><strong>4. Peran Orang Tua:</strong> Menjadi pendamping & apresiator, serta mengirim balasan singkat (1/2/3) setiap hari Jumat kepada Wali Kelas.</div>
+          </div>
+          <table style="border:none; margin-top:40px;">
+            <tr>
+              <td style="border:none; text-align:center; width:33%;">Orang Tua / Wali Murid,<br/><br/><br/><br/><u>( .............................. )</u></td>
+              <td style="border:none; text-align:center; width:33%;">Peserta Didik,<br/><br/><br/><br/><u>( .............................. )</u></td>
+              <td style="border:none; text-align:center; width:34%;">Jambu, Desember 2026<br/>Wali Kelas 6,<br/><br/><br/><u>Bayu Prabowo, S.I.Kom., S.Pd.</u></td>
+            </tr>
+          </table>
+        </div>
+      `;
+      document.getElementById('studentModal').classList.add('open');
+    }
+
+    function openPrintCardsModal() {
+      const students = getStudents();
+      document.getElementById('studentModalContent').innerHTML = `
+        <div class="modal-header no-print">
+          <h3 style="font-size:1rem; font-weight:800;">Kartu Login NISN Siap Gunting (31 Siswa)</h3>
+          <div style="display:flex; gap:6px;">
+            <button onclick="window.print()" class="btn btn-warning btn-sm">🖨️ Cetak / PDF</button>
+            <button onclick="closeModal()" class="btn btn-outline btn-sm">✕</button>
+          </div>
+        </div>
+        <div class="modal-body">
+          <div class="cards-grid">
+            ${students.map(s => `
+              <div class="nisn-card">
+                <div style="font-size:10px; font-weight:800; color:var(--primary); text-transform:uppercase;">Kartu Login SIPEMBELAS</div>
+                <div style="font-size:10px; color:var(--text-subtle);">SD Negeri Jambu 01 · Kelas 6</div>
+                <div style="font-size:12px; font-weight:800; margin-top:6px;">${s.nama}</div>
+                <div class="nisn-code">${s.nisn}</div>
+                <div style="font-size:9px; color:var(--text-subtle); margin-top:5px;">Login di tab Portal Siswa</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('studentModal').classList.add('open');
+    }
+
+    // 10. REKAP VALIDASI ORANG TUA
+    function renderParentSummary() {
+      const students = getStudents();
+      let s1 = 0, s2 = 0, s3 = 0, s0 = 0;
+      students.forEach(st => {
+        const v = parentVals[st.no];
+        if (!v || !v.status) s0++;
+        else if (v.status === '1') s1++;
+        else if (v.status === '2') s2++;
+        else if (v.status === '3') s3++;
+      });
+      document.getElementById('parentValidationSummary').innerHTML = `
+        <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:10px; padding:14px;">
+          <div style="font-size:0.78rem; font-weight:700; color:#065f46;">1️⃣ Selesai Mandiri</div>
+          <div style="font-size:1.5rem; font-weight:800; color:#059669; margin-top:4px;">${s1} siswa</div>
+        </div>
+        <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:14px;">
+          <div style="font-size:0.78rem; font-weight:700; color:#92400e;">2️⃣ Perlu Bantuan</div>
+          <div style="font-size:1.5rem; font-weight:800; color:#d97706; margin-top:4px;">${s2} siswa</div>
+        </div>
+        <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:14px;">
+          <div style="font-size:0.78rem; font-weight:700; color:#991b1b;">3️⃣ Ada Kendala</div>
+          <div style="font-size:1.5rem; font-weight:800; color:#dc2626; margin-top:4px;">${s3} siswa</div>
+        </div>
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px;">
+          <div style="font-size:0.78rem; font-weight:700; color:#475569;">⏳ Belum Validasi</div>
+          <div style="font-size:1.5rem; font-weight:800; color:#334155; margin-top:4px;">${s0} siswa</div>
+        </div>
+      `;
+    }
+
+    // 11. PORTAL SISWA (LOGIN NISN, CHECKLIST & PARAF ORANG TUA)
+    function loginStudent() {
+      const input = (document.getElementById('nisnLoginInput').value || '').trim();
+      const err = document.getElementById('loginErrorMsg');
+      const found = getStudents().find(s => s.nisn === input);
+      if (!found) {
+        err.textContent = 'NISN tidak ditemukan. Coba contoh: 0140000001 s.d. 0140000031';
+        err.style.display = 'block';
+        return;
+      }
+      err.style.display = 'none';
+      loggedInNo = found.no;
+      renderStudentPortal();
+    }
+
+    function logoutStudent() {
+      loggedInNo = null;
+      document.getElementById('studentLoginCard').style.display = 'block';
+      document.getElementById('studentPortalContent').style.display = 'none';
+      document.getElementById('nisnLoginInput').value = '';
+    }
+
+    function toggleTask(no, key) {
+      if (!studentTasks[no]) studentTasks[no] = {};
+      studentTasks[no][key] = !studentTasks[no][key];
+      saveJSON(LS_TASKS_KEY, studentTasks);
+      renderStudentPortal();
+    }
+
+    function setParentStatus(no, code) {
+      if (!parentVals[no]) parentVals[no] = {};
+      parentVals[no].status = code;
+      saveJSON(LS_PARENT_KEY, parentVals);
+      renderStudentPortal();
+    }
+
+    function saveParentVal(no) {
+      const note = (document.getElementById('parentNote').value || '').trim();
+      const signed = document.getElementById('parentSigned').checked;
+      if (!parentVals[no]) parentVals[no] = {};
+      parentVals[no].note = note;
+      parentVals[no].signed = signed;
+      parentVals[no].updatedAt = new Date().toLocaleDateString('id-ID');
+      saveJSON(LS_PARENT_KEY, parentVals);
+      showToast('Validasi & Paraf Digital Orang Tua tersimpan!');
+      renderStudentPortal();
+    }
+
+    function renderStudentPortal() {
+      const s = getStudents().find(x => x.no === loggedInNo);
+      if (!s) return;
+      document.getElementById('studentLoginCard').style.display = 'none';
+      const box = document.getElementById('studentPortalContent');
+      box.style.display = 'block';
+
+      const plan = generateWeeklyPlan(s);
+      const doneMap = studentTasks[s.no] || {};
+      const doneCount = plan.filter(p => doneMap[p.key]).length;
+      const pct = Math.round((doneCount / plan.length) * 100);
+      const pv = parentVals[s.no] || { status: '', note: '', signed: false };
+
+      box.innerHTML = `
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+            <div>
+              <div style="font-size:0.75rem; color:var(--text-subtle);">Selamat datang, Peserta Didik Kelas 6</div>
+              <h2 style="font-size:1.3rem; font-weight:800; color:var(--primary);">${s.nama}</h2>
+              <div style="font-size:0.8rem; margin-top:4px;">
+                NISN: <strong class="font-mono">${s.nisn}</strong> · Rata-rata ASAS 1: <strong>${s.avg.toFixed(1)}</strong>
+                <span class="badge ${s.badgeClass}" style="margin-left:6px;">${s.statusLabel}</span>
+              </div>
+            </div>
+            <button onclick="logoutStudent()" class="btn btn-outline btn-sm">Keluar (Logout)</button>
+          </div>
+
+          <div style="margin-top:16px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:700;">
+              <span>Progres Misi Belajar Minggu Ini</span>
+              <span style="color:var(--primary);">${doneCount} / ${plan.length} selesai (${pct}%)</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width:${pct}%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:12px;">✅ Checklist Misi Belajar Rumah (Buku SIBI)</h3>
+            ${plan.map(p => {
+              const isDone = !!doneMap[p.key];
+              return `
+                <label class="task-item ${isDone ? 'done' : ''}">
+                  <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleTask(${s.no}, '${p.key}')" style="width:18px; height:18px; margin-top:3px; cursor:pointer;" />
+                  <div>
+                    <div style="font-size:0.8rem; font-weight:800; color:var(--primary);">${p.day} — ${p.mapel} <span class="badge badge-primary" style="margin-left:4px;">${p.level}</span></div>
+                    <div class="task-text" style="font-size:0.82rem; margin-top:4px;">${p.desc}</div>
+                    <div style="font-size:0.72rem; color:var(--text-subtle); margin-top:3px;">📖 ${p.book}</div>
+                  </div>
+                </label>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">👨‍👩‍👧 Validasi & Paraf Digital Orang Tua</h3>
+            <p class="card-desc" style="margin-bottom:12px;">Diisi oleh orang tua setelah mendampingi belajar di rumah minggu ini.</p>
+
+            <div class="parent-box">
+              <div style="font-size:0.78rem; font-weight:800; color:#92400e; margin-bottom:8px;">Pilih Status Belajar Anak:</div>
+              <button type="button" class="status-choice ${pv.status === '1' ? 'active-1' : ''}" onclick="setParentStatus(${s.no}, '1')">1️⃣ Selesai mandiri & semangat</button>
+              <button type="button" class="status-choice ${pv.status === '2' ? 'active-2' : ''}" onclick="setParentStatus(${s.no}, '2')">2️⃣ Selesai, perlu bantuan di bagian tertentu</button>
+              <button type="button" class="status-choice ${pv.status === '3' ? 'active-3' : ''}" onclick="setParentStatus(${s.no}, '3')">3️⃣ Belum selesai karena ada kendala di rumah</button>
+
+              <label style="display:block; font-size:0.76rem; font-weight:700; color:#92400e; margin:12px 0 4px;">Catatan Orang Tua / Bagian yang Sulit (Opsional)</label>
+              <textarea id="parentNote" class="textarea" rows="3" style="width:100%;" placeholder="Contoh: Perlu pengulangan pecahan di rumah...">${pv.note || ''}</textarea>
+
+              <label style="display:flex; align-items:center; gap:8px; font-size:0.8rem; font-weight:700; color:#92400e; margin:12px 0; cursor:pointer;">
+                <input id="parentSigned" type="checkbox" ${pv.signed ? 'checked' : ''} style="width:17px; height:17px;" />
+                <span>Paraf Digital Orang Tua / Wali ${pv.updatedAt ? `<span style="font-weight:400;">(${pv.updatedAt})</span>` : ''}</span>
+              </label>
+
+              <button type="button" onclick="saveParentVal(${s.no})" class="btn btn-warning" style="width:100%;">💾 Simpan Validasi Orang Tua</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // INIT
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDashboard();
+      renderParentSummary();
+    });
+  </script>
+</body>
+</html>
