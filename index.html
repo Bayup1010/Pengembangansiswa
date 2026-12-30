@@ -805,9 +805,9 @@
       </div>
 
       <nav class="nav-tabs">
-        <button id="tabGuruBtn" class="nav-tab active" onclick="switchMode('guru')">📊 Dashboard Guru</button>
-        <button id="tabKemitraanBtn" class="nav-tab" onclick="switchMode('kemitraan')">🤝 Kemitraan Ortu</button>
-        <button id="tabSiswaBtn" class="nav-tab" onclick="switchMode('siswa')">🎒 Portal Siswa</button>
+        <button id="tabSiswaBtn" class="nav-tab active" onclick="switchMode('siswa')">🎒 Portal Siswa</button>
+        <button id="tabGuruBtn" class="nav-tab" onclick="requestGuruAccess('guru')">🔒 Dashboard Guru</button>
+        <button id="tabKemitraanBtn" class="nav-tab" onclick="requestGuruAccess('kemitraan')">🔒 Kemitraan Ortu</button>
       </nav>
     </div>
   </header>
@@ -818,7 +818,22 @@
     <!-- ============================================================
          1. DASHBOARD GURU
          ============================================================ -->
-    <section id="guruView" class="view-section active">
+    <section id="guruView" class="view-section">
+
+      <!-- TOOLBAR KEAMANAN & CETAK KARTU GURU -->
+      <div class="card" style="padding:14px 20px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="badge badge-success">🔓 Mode Guru Aktif</span>
+            <span style="font-size:0.8rem; color:var(--text-subtle);">SD Negeri Jambu 01 · Kelas 6</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button onclick="openPrintCardsModal()" class="btn btn-primary btn-sm">🪪 Cetak Kartu Login NISN (31 Siswa)</button>
+            <button onclick="openChangePinModal()" class="btn btn-outline btn-sm">🔑 Ganti PIN</button>
+            <button onclick="lockGuruMode()" class="btn btn-outline btn-sm" style="color:var(--danger); border-color:var(--danger-border);">🔒 Kunci Mode Guru</button>
+          </div>
+        </div>
+      </div>
 
       <!-- 4 KPI CARDS -->
       <div class="kpi-grid" id="kpiGrid"></div>
@@ -855,6 +870,7 @@
             <option value="penguatan">Perlu Penguatan (70–79)</option>
             <option value="pengayaan">Pengayaan (≥80)</option>
           </select>
+          <button onclick="openPrintCardsModal()" class="btn btn-warning">🪪 Cetak Kartu Login (31 Siswa)</button>
         </div>
 
         <div class="table-wrap">
@@ -889,7 +905,6 @@
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button onclick="openPrintAgreementModal()" class="btn btn-warning">📝 Cetak Kesepakatan (A4)</button>
-          <button onclick="openPrintCardsModal()" class="btn btn-outline" style="color:#1e3a8a;">🪪 Cetak Kartu Login NISN</button>
         </div>
       </div>
 
@@ -975,9 +990,9 @@
     </section>
 
     <!-- ============================================================
-         3. PORTAL SISWA (LOGIN NISN)
+         3. PORTAL SISWA (LOGIN NISN) - HALAMAN DEFAULT AMAN
          ============================================================ -->
-    <section id="siswaView" class="view-section">
+    <section id="siswaView" class="view-section active">
       <!-- FORM LOGIN -->
       <div id="studentLoginCard" class="login-box">
         <div style="font-size:44px; margin-bottom:8px;">🔐</div>
@@ -1004,70 +1019,215 @@
     <div class="modal-dialog" id="studentModalContent"></div>
   </div>
 
-  <!-- ==================== TOAST ==================== -->
+  <!-- ==================== MODAL PIN GURU ==================== -->
+  <div id="pinModal" class="modal-backdrop" onclick="if(event.target===this) closePinModal()">
+    <div class="modal-dialog" style="max-width:400px;">
+      <div class="modal-header">
+        <div>
+          <div style="font-size:0.72rem; opacity:0.85;">Autentikasi Keamanan</div>
+          <h3 style="font-size:1.05rem; font-weight:800;">🔐 Masukkan PIN Guru</h3>
+        </div>
+        <button onclick="closePinModal()" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px;">
+          Halaman <strong>Dashboard Guru</strong> dan <strong>Kemitraan Ortu</strong> dilindungi PIN agar data nilai siswa tetap aman.
+        </p>
+        <input id="pinInput" type="password" inputmode="numeric" class="input font-mono" style="width:100%; text-align:center; font-size:1.25rem; letter-spacing:4px; margin-bottom:8px;" placeholder="••••••" onkeydown="if(event.key==='Enter') verifyPinInput()" />
+        <p id="pinErrorMsg" style="font-size:0.78rem; color:var(--danger); margin-bottom:10px; display:none;"></p>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button onclick="closePinModal()" class="btn btn-outline" style="flex:1;">Batal</button>
+          <button onclick="verifyPinInput()" class="btn btn-primary" style="flex:1;">Masuk</button>
+        </div>
+        <p style="font-size:0.72rem; color:var(--text-subtle); margin-top:14px;">
+          PIN default: <strong class="font-mono">202601</strong> (dapat diubah di Pengaturan Dashboard Guru).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER & TOAST ==================== -->
+  <footer class="app-footer no-print">
+    <strong>SIPEMBELAS — SD Negeri Jambu 01</strong> · Kelas 6 · T.A. 2026/2027 · Wali Kelas: <strong>Bayu Prabowo, S.I.Kom., S.Pd.</strong>
+  </footer>
   <div id="toast" class="toast"></div>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="app-footer no-print">
-    <strong>SIPEMBELAS</strong> — Sistem Pengembangan Kemampuan Siswa & Program Belajar Rumah · SD Negeri Jambu 01 (Kelas 6, T.A. 2026/2027) · Wali Kelas: <strong>Bayu Prabowo, S.I.Kom., S.Pd.</strong>
-  </footer>
-
-  <!-- =========================================================================
-       JAVASCRIPT LOGIC (100% SELF-CONTAINED)
-       ========================================================================= -->
   <script>
-    // 1. MATA PELAJARAN & REFERENSI BUKU SIBI KURIKULUM MERDEKA KELAS VI
+    // 1. KONFIGURASI MATA PELAJARAN & REFERENSI BUKU SIBI
     const SUBJECTS = [
-      { key: 'bindo', label: 'B. Indonesia', full: 'Bahasa Indonesia', book: 'Anak-Anak yang Mengubah Dunia (Bab 1–4)', tp: 'Mengidentifikasi ide pokok, membedakan fakta-opini, dan menulis teks persuasi/laporan singkat.' },
-      { key: 'mtk', label: 'Matematika', full: 'Matematika', book: 'Matematika SD/MI Kelas VI (Bab 1–2)', tp: 'Operasi hitung pecahan & desimal serta menyelesaikan masalah rasio sehari-hari.' },
-      { key: 'pancasila', label: 'Pancasila', full: 'Pendidikan Pancasila', book: 'Pendidikan Pancasila Kelas VI (Bab 1–4)', tp: 'Pengamalan nilai Pancasila, norma hak & kewajiban, serta praktik musyawarah.' },
-      { key: 'tembang', label: 'Tembang Jawa', full: 'Tembang Jawa', book: 'Muatan Lokal Bahasa Jawa (Tembang Macapat)', tp: 'Memahami guru gatra, guru wilangan, guru lagu, dan isi tembang Macapat.' },
-      { key: 'ipas', label: 'IPAS', full: 'IPAS', book: 'IPAS Kelas VI Edisi Revisi (Bab 1–4)', tp: 'Sistem gerak tubuh, sejarah kemerdekaan, letak benua dunia, dan kerja sama global.' },
-      { key: 'bjawa', label: 'B. Jawa', full: 'Bahasa Jawa', book: 'Muatan Lokal Bahasa Jawa (Unggah-Ungguh)', tp: 'Memahami teks geguritan/cerita serta menerapkan basa ngoko–krama.' },
-      { key: 'bing', label: 'B. Inggris', full: 'Bahasa Inggris', book: 'My Next Words Grade 6 (Unit 1–5)', tp: 'Menggunakan simple past tense dan menceritakan perasaan/kegiatan lampau.' },
-      { key: 'kka', label: 'KKA', full: 'KKA (Koding & AI)', book: 'Modul Koding & Kecerdasan Artifisial', tp: 'Logika algoritma dasar (unplugged coding), percabangan, dan etika penggunaan AI.' },
-      { key: 'pjok', label: 'PJOK', full: 'PJOK', book: 'Buku Panduan PJOK Kelas VI', tp: 'Variasi & kombinasi gerak dasar permainan bola serta kebugaran jasmani.' }
+      { key: 'bindo', label: 'B. Indo', full: 'Bahasa Indonesia', book: 'Anak-Anak yang Mengubah Dunia (SIBI Bab 1–4)' },
+      { key: 'mtk', label: 'MTK', full: 'Matematika', book: 'Matematika untuk SD/MI Kelas VI (SIBI Bab 1–2)' },
+      { key: 'pancasila', label: 'Pancasila', full: 'Pendidikan Pancasila', book: 'Pendidikan Pancasila Kelas VI (SIBI Bab 1–4)' },
+      { key: 'tembang', label: 'Tembang', full: 'Tembang Jawa', book: 'Muatan Lokal Bahasa & Tembang Jawa' },
+      { key: 'ipas', label: 'IPAS', full: 'IPAS', book: 'IPAS SD/MI Kelas VI Edisi Revisi (SIBI Bab 1–4)' },
+      { key: 'bjawa', label: 'B. Jawa', full: 'Bahasa Jawa', book: 'Muatan Lokal Bahasa Jawa Kelas VI' },
+      { key: 'bing', label: 'B. Inggris', full: 'Bahasa Inggris', book: 'My Next Words Grade 6 (SIBI Unit 1–5)' },
+      { key: 'kka', label: 'KKA', full: 'Koding & AI (KKA)', book: 'Modul Koding & Kecerdasan Artifisial' },
+      { key: 'pjok', label: 'PJOK', full: 'PJOK', book: 'Pendidikan Jasmani, Olahraga, dan Kesehatan' }
     ];
 
-    // 2. DATA 31 SISWA KELAS 6 SD NEGERI JAMBU 01 (NILAI ASAS 1)
-    const RAW_STUDENTS = [
-      { no: 1, nama: 'ACHMAD AMIR MUQOWWAM', scores: { bindo: 78, mtk: 68, pancasila: 80, tembang: 74, ipas: 72, bjawa: 75, bing: 70, kka: 76, pjok: 82 } },
-      { no: 2, nama: 'ACHMAD DAVINTYA', scores: { bindo: 74, mtk: 62, pancasila: 76, tembang: 70, ipas: 68, bjawa: 72, bing: 65, kka: 74, pjok: 80 } },
-      { no: 3, nama: 'AFIA KHASANAH', scores: { bindo: 86, mtk: 82, pancasila: 88, tembang: 84, ipas: 85, bjawa: 83, bing: 80, kka: 84, pjok: 86 } },
-      { no: 4, nama: 'AFNAN YUSUF AL KHALIFI', scores: { bindo: 80, mtk: 76, pancasila: 82, tembang: 78, ipas: 79, bjawa: 77, bing: 74, kka: 82, pjok: 85 } },
-      { no: 5, nama: 'ANINDITA KHAIRINNISWA HUMAIRA PUTRI', scores: { bindo: 88, mtk: 84, pancasila: 90, tembang: 85, ipas: 86, bjawa: 84, bing: 82, kka: 86, pjok: 88 } },
-      { no: 6, nama: 'ANNIDA NURSYIFA', scores: { bindo: 84, mtk: 78, pancasila: 85, tembang: 80, ipas: 81, bjawa: 80, bing: 76, kka: 80, pjok: 84 } },
-      { no: 7, nama: 'ARSRI RANIA SALSABILLA', scores: { bindo: 82, mtk: 75, pancasila: 84, tembang: 79, ipas: 80, bjawa: 78, bing: 75, kka: 79, pjok: 83 } },
-      { no: 8, nama: 'CHIKA RIZKUNA KARTIKA', scores: { bindo: 79, mtk: 71, pancasila: 80, tembang: 76, ipas: 75, bjawa: 74, bing: 72, kka: 76, pjok: 81 } },
-      { no: 9, nama: 'DESFELLIN NAURA NEYZHAFIRA', scores: { bindo: 85, mtk: 80, pancasila: 86, tembang: 82, ipas: 83, bjawa: 81, bing: 79, kka: 82, pjok: 85 } },
-      { no: 10, nama: 'EMILLIA PUTRI AISYAH', scores: { bindo: 76, mtk: 69, pancasila: 78, tembang: 74, ipas: 73, bjawa: 75, bing: 68, kka: 75, pjok: 80 } },
-      { no: 11, nama: 'ERICA ERLYN RAMADHANI', scores: { bindo: 81, mtk: 74, pancasila: 82, tembang: 77, ipas: 78, bjawa: 76, bing: 74, kka: 78, pjok: 82 } },
-      { no: 12, nama: 'FRISKA ANNISA PRATAMA', scores: { bindo: 83, mtk: 77, pancasila: 84, tembang: 80, ipas: 80, bjawa: 79, bing: 76, kka: 81, pjok: 84 } },
-      { no: 13, nama: 'GALIH ENDAR UTOMO', scores: { bindo: 72, mtk: 64, pancasila: 75, tembang: 69, ipas: 70, bjawa: 71, bing: 64, kka: 73, pjok: 82 } },
-      { no: 14, nama: 'GISELLA RASYFA ALIF', scores: { bindo: 87, mtk: 83, pancasila: 88, tembang: 84, ipas: 84, bjawa: 82, bing: 81, kka: 85, pjok: 86 } },
-      { no: 15, nama: 'HALIMAH SALSABILA AZSYAHRA', scores: { bindo: 82, mtk: 76, pancasila: 83, tembang: 79, ipas: 79, bjawa: 78, bing: 75, kka: 79, pjok: 83 } },
-      { no: 16, nama: 'ILYAS IZZAN RINALDI', scores: { bindo: 75, mtk: 66, pancasila: 76, tembang: 70, ipas: 71, bjawa: 72, bing: 66, kka: 78, pjok: 84 } },
-      { no: 17, nama: 'KAMILIA HALWA BATRISYIA', scores: { bindo: 86, mtk: 81, pancasila: 87, tembang: 83, ipas: 83, bjawa: 82, bing: 80, kka: 83, pjok: 85 } },
-      { no: 18, nama: 'KHAFIDZA FAUZAN NUR AZKIA', scores: { bindo: 77, mtk: 70, pancasila: 79, tembang: 75, ipas: 74, bjawa: 74, bing: 71, kka: 77, pjok: 81 } },
-      { no: 19, nama: 'MARVIN JAVIER YUDISTI', scores: { bindo: 73, mtk: 65, pancasila: 74, tembang: 68, ipas: 69, bjawa: 70, bing: 66, kka: 75, pjok: 82 } },
-      { no: 20, nama: 'MAULANA ARYA ARDIANSYAH', scores: { bindo: 70, mtk: 60, pancasila: 72, tembang: 66, ipas: 67, bjawa: 68, bing: 62, kka: 70, pjok: 80 } },
-      { no: 21, nama: 'MUHAMAD NUR RAMADHAN', scores: { bindo: 71, mtk: 63, pancasila: 73, tembang: 67, ipas: 68, bjawa: 69, bing: 63, kka: 72, pjok: 81 } },
-      { no: 22, nama: 'MUHAMMAD HAIKAL BUDIONO', scores: { bindo: 74, mtk: 67, pancasila: 76, tembang: 71, ipas: 72, bjawa: 72, bing: 68, kka: 74, pjok: 83 } },
-      { no: 23, nama: 'MUHAMMAD AL KAUTSAR J A', scores: { bindo: 79, mtk: 73, pancasila: 80, tembang: 75, ipas: 76, bjawa: 74, bing: 72, kka: 78, pjok: 84 } },
-      { no: 24, nama: 'NADIRA AMALIA SALSABILLA', scores: { bindo: 85, mtk: 79, pancasila: 86, tembang: 82, ipas: 82, bjawa: 81, bing: 78, kka: 83, pjok: 85 } },
-      { no: 25, nama: 'QUEENA NAILA ELVINA', scores: { bindo: 89, mtk: 86, pancasila: 90, tembang: 86, ipas: 87, bjawa: 85, bing: 84, kka: 88, pjok: 88 } },
-      { no: 26, nama: 'RAGA DWI SAPUTRA', scores: { bindo: 72, mtk: 64, pancasila: 74, tembang: 68, ipas: 69, bjawa: 70, bing: 65, kka: 72, pjok: 83 } },
-      { no: 27, nama: 'RISMA OKTA VIOLA', scores: { bindo: 80, mtk: 74, pancasila: 81, tembang: 77, ipas: 77, bjawa: 76, bing: 73, kka: 78, pjok: 82 } },
-      { no: 28, nama: 'RIZKI DARMAWANTI PUTRI', scores: { bindo: 81, mtk: 75, pancasila: 82, tembang: 78, ipas: 78, bjawa: 77, bing: 74, kka: 79, pjok: 83 } },
-      { no: 29, nama: 'SABRINA SUHAILA TAHYA', scores: { bindo: 84, mtk: 78, pancasila: 85, tembang: 81, ipas: 81, bjawa: 80, bing: 77, kka: 82, pjok: 85 } },
-      { no: 30, nama: 'SAFA AISATUN KHASANAH', scores: { bindo: 83, mtk: 77, pancasila: 84, tembang: 80, ipas: 80, bjawa: 79, bing: 76, kka: 81, pjok: 84 } },
-      { no: 31, nama: 'SELVIA SAFITRI', scores: { bindo: 78, mtk: 72, pancasila: 79, tembang: 75, ipas: 75, bjawa: 74, bing: 71, kka: 76, pjok: 82 } }
+    // 1B. BANK TUGAS KONKRET & KONTEKSTUAL SEHARI-HARI (DAPAT DIPILIH FLEKSIBEL OLEH GURU)
+    const TASK_BANK = {
+      bindo: [
+        'Baca 1 berita/poster lingkungan di rumah/HP bersama orang tua, lalu catat 1 ide pokok dan 2 informasi penting di buku tulis.',
+        'Amati 1 kemasan makanan/minuman di dapur, tuliskan 3 fakta dan 1 kalimat opini tentang produk tersebut.',
+        'Tulis 1 paragraf singkat (4–5 kalimat) tentang pengalaman paling berkesan minggu ini menggunakan kosakata baru.',
+        'Buat mini-poster di kertas HVS berisi 1 ajakan hemat listrik atau kurangi sampah plastik di rumah.'
+      ],
+      mtk: [
+        'Bantu orang tua menghitung resep dapur/takaran beras (misal: 1/2 kg × 3 hari) dan tulis cara menghitungnya.',
+        'Cek struk belanja warung/pasar, pilih 2 barang lalu hitung perbandingan (rasio) harganya secara sederhana.',
+        'Ukur panjang dan lebar meja belajar atau lantai ruang tamu, lalu hitung luasnya dalam satuan cm atau m.',
+        'Catat 3 harga barang di rumah, ubah diskon 10% atau 50% menjadi bentuk pecahan dan desimal.'
+      ],
+      pancasila: [
+        'Lakukan musyawarah singkat bersama keluarga untuk menentukan jadwal piket rumah minggu ini, lalu catat hasilnya.',
+        'Catat 3 contoh kewajibanmu di rumah dan 2 hak yang sudah kamu terima hari ini.',
+        'Ceritakan 1 perbuatan baik di lingkungan rumah/tetangga yang mencerminkan sila Pancasila.',
+        'Amati 1 aturan keluarga di rumah dan diskusikan dengan orang tua mengapa aturan tersebut penting.'
+      ],
+      tembang: [
+        'Dengarkan 1 tembang Macapat (Pocung/Gambuh) lewat HP bersama orang tua, lalu tirukan 1 baitnya.',
+        'Catat jumlah baris (guru gatra) dari 1 bait tembang Jawa yang kamu pilih.',
+        'Tuliskan pesan moral/nasihat sehari-hari dari 1 bait tembang Jawa menggunakan bahasamu sendiri.'
+      ],
+      ipas: [
+        'Amati 3 aktivitas fisikmu hari ini (berjalan, mengangkat barang, menulis) dan sebutkan sendi/otot yang bekerja.',
+        'Tanyakan kepada orang tua/kakek-nenek 1 cerita sejarah kemerdekaan atau perjuangan di daerah sekitar kita.',
+        'Pilih 1 negara ASEAN/dunia, lalu cari 2 fakta budaya atau makanan khasnya dari buku/internet bersama orang tua.',
+        'Amati 1 barang buatan luar negeri dan 1 barang buatan Indonesia di rumah, lalu tuliskan manfaat kerja sama antarnegara.'
+      ],
+      bjawa: [
+        'Praktikkan 3 kalimat percakapan krama alus saat berbicara dengan orang tua di rumah hari ini.',
+        'Tuliskan nama 5 benda di dapur rumahmu menggunakan Bahasa Jawa (ngoko & krama).',
+        'Baca 1 geguritan/cerita pendek Bahasa Jawa dan tuliskan 2 kosakata sulit beserta artinya.'
+      ],
+      bing: [
+        'Tulis 3 kalimat Bahasa Inggris tentang kegiatanmu kemarin (Yesterday I studied / played / helped my mom).',
+        'Sebutkan 5 benda di ruang tamu dalam Bahasa Inggris dan ceritakan perasaanmu hari ini (happy/tired/excited).',
+        'Tanyakan kepada 1 anggota keluarga: "What did you do yesterday?" lalu tulis jawabannya dalam Bahasa Inggris.'
+      ],
+      kka: [
+        'Buat urutan langkah (algoritma) membuat teh manis atau merapikan tempat tidur secara runtut dari awal sampai selesai.',
+        'Amati 1 penggunaan teknologi/AI di HP orang tua (pencarian suara/peta) dan tulis 1 manfaat serta 1 aturan amannya.',
+        'Gambar 1 contoh logika "Jika... Maka..." dari kejadian sehari-hari (misal: Jika hujan, maka angkat jemuran).'
+      ],
+      pjok: [
+        'Lakukan pemanasan dan peregangan otot bersama keluarga selama 10 menit di halaman rumah.',
+        'Praktikkan gerakan lokomotor (jalan cepat/lompat kecil) 3 menit, lalu catat perubahan detak jantungmu.',
+        'Bantu pekerjaan rumah aktif (menyapu halaman/mencuci motor) selama 15 menit sebagai latihan kebugaran jasmani.'
+      ]
+    };
+
+    const RAW_DATA = [
+      { no: 1, nama: 'ACHMAD AMIR MUQOWWAM', scores: { bindo: 96, mtk: 70, pancasila: 88, tembang: 60, ipas: 88, bjawa: 73, bing: 68, kka: 92, pjok: 98 } },
+      { no: 2, nama: 'ACHMAD DAVINTYA', scores: { bindo: 75, mtk: 70, pancasila: 80, tembang: 46, ipas: 63, bjawa: 80, bing: 87, kka: 70, pjok: 78 } },
+      { no: 3, nama: 'AFIA KHASANAH', scores: { bindo: 95, mtk: 70, pancasila: 91, tembang: 60, ipas: 88, bjawa: 67, bing: 71, kka: 92, pjok: 94 } },
+      { no: 4, nama: 'AFNAN YUSUF AL KHALIFI', scores: { bindo: 85, mtk: 80, pancasila: 82, tembang: 60, ipas: 90, bjawa: 80, bing: 97, kka: 100, pjok: 80 } },
+      { no: 5, nama: 'ANINDITA KHAIRINNISWA HUMAIRA PUTRI', scores: { bindo: 75, mtk: 70, pancasila: 87, tembang: 48, ipas: 66, bjawa: 73, bing: 88, kka: 85, pjok: 80 } },
+      { no: 6, nama: 'ANNIDA NURSYIFA', scores: { bindo: 99, mtk: 70, pancasila: 90, tembang: 70, ipas: 88, bjawa: 67, bing: 95, kka: 92, pjok: 76 } },
+      { no: 7, nama: 'ARSRI RANIA SALSABILLA', scores: { bindo: 75, mtk: 55, pancasila: 47, tembang: 50, ipas: 52, bjawa: 53, bing: 77, kka: 47, pjok: 76 } },
+      { no: 8, nama: 'CHIKA RIZKUNA KARTIKA', scores: { bindo: 75, mtk: 70, pancasila: 84, tembang: 72, ipas: 60, bjawa: 47, bing: 77, kka: 91, pjok: 80 } },
+      { no: 9, nama: 'DESFELLIN NAURA NEYZHAFIRA', scores: { bindo: 80, mtk: 70, pancasila: 75, tembang: 62, ipas: 73, bjawa: 67, bing: 89, kka: 100, pjok: 88 } },
+      { no: 10, nama: 'EMILLIA PUTRI AISYAH', scores: { bindo: 75, mtk: 70, pancasila: 84, tembang: 26, ipas: 64, bjawa: 67, bing: 70, kka: 45, pjok: 90 } },
+      { no: 11, nama: 'ERICA ERLYN RAMADHANI', scores: { bindo: 75, mtk: 70, pancasila: 85, tembang: 58, ipas: 70, bjawa: 73, bing: 90, kka: 85, pjok: 88 } },
+      { no: 12, nama: 'FRISKA ANNISA PRATAMA', scores: { bindo: 90, mtk: 70, pancasila: 97, tembang: 60, ipas: 87, bjawa: 60, bing: 84, kka: 100, pjok: 80 } },
+      { no: 13, nama: 'GALIH ENDAR UTOMO', scores: { bindo: 75, mtk: 70, pancasila: 80, tembang: 36, ipas: 77, bjawa: 47, bing: 41, kka: 83, pjok: 88 } },
+      { no: 14, nama: 'GISELLA RASYFA ALIF', scores: { bindo: 75, mtk: 80, pancasila: 88, tembang: 52, ipas: 76, bjawa: 87, bing: 50, kka: 77, pjok: 94 } },
+      { no: 15, nama: 'HALIMAH SALSABILA AZSYAHRA', scores: { bindo: 79, mtk: 70, pancasila: 88, tembang: 74, ipas: 70, bjawa: 67, bing: 83, kka: 85, pjok: 90 } },
+      { no: 16, nama: 'ILYAS IZZAN RINALDI', scores: { bindo: 75, mtk: 70, pancasila: 85, tembang: 74, ipas: 75, bjawa: 73, bing: 50, kka: 76, pjok: 94 } },
+      { no: 17, nama: 'KAMILIA HALWA BATRISYIA', scores: { bindo: 75, mtk: 70, pancasila: 76, tembang: 52, ipas: 87, bjawa: 80, bing: 82, kka: 100, pjok: 94 } },
+      { no: 18, nama: 'KHAFIDZA FAUZAN NUR AZKIA', scores: { bindo: 82, mtk: 70, pancasila: 97, tembang: 66, ipas: 75, bjawa: 80, bing: 100, kka: 92, pjok: 88 } },
+      { no: 19, nama: 'MARVIN JAVIER YUDISTI', scores: { bindo: 75, mtk: 70, pancasila: 90, tembang: 42, ipas: 63, bjawa: 67, bing: 98, kka: 100, pjok: 88 } },
+      { no: 20, nama: 'MAULANA ARYA ARDIANSYAH', scores: { bindo: 75, mtk: 70, pancasila: 61, tembang: 50, ipas: 63, bjawa: 27, bing: 58, kka: 53, pjok: 72 } },
+      { no: 21, nama: 'MUHAMAD NUR RAMADHAN', scores: { bindo: 90, mtk: 70, pancasila: 84, tembang: 26, ipas: 66, bjawa: 53, bing: 61, kka: 85, pjok: 78 } },
+      { no: 22, nama: 'MUHAMMAD HAIKAL BUDIONO', scores: { bindo: 83, mtk: 70, pancasila: 91, tembang: 70, ipas: 55, bjawa: 47, bing: 69, kka: 62, pjok: 88 } },
+      { no: 23, nama: 'MUHAMMAD AL KAUTSAR J A', scores: { bindo: 90, mtk: 70, pancasila: 100, tembang: 66, ipas: 66, bjawa: 80, bing: 89, kka: 100, pjok: 96 } },
+      { no: 24, nama: 'NADIRA AMALIA SALSABILLA', scores: { bindo: 75, mtk: 70, pancasila: 90, tembang: 36, ipas: 79, bjawa: 27, bing: 73, kka: 70, pjok: 88 } },
+      { no: 25, nama: 'QUEENA NAILA ELVINA', scores: { bindo: 85, mtk: 70, pancasila: 90, tembang: 76, ipas: 81, bjawa: 60, bing: 91, kka: 92, pjok: 96 } },
+      { no: 26, nama: 'RAGA DWI SAPUTRA', scores: { bindo: 82, mtk: 70, pancasila: 76, tembang: 42, ipas: 82, bjawa: 67, bing: 76, kka: 77, pjok: 80 } },
+      { no: 27, nama: 'RISMA OKTA VIOLA', scores: { bindo: 99, mtk: 80, pancasila: 97, tembang: 90, ipas: 94, bjawa: 87, bing: 97, kka: 100, pjok: 98 } },
+      { no: 28, nama: 'RIZKI DARMAWANTI PUTRI', scores: { bindo: 75, mtk: 70, pancasila: 76, tembang: 42, ipas: 61, bjawa: 33, bing: 64, kka: 70, pjok: 72 } },
+      { no: 29, nama: 'SABRINA SUHAILA TAHYA', scores: { bindo: 75, mtk: 70, pancasila: 86, tembang: 62, ipas: 75, bjawa: 47, bing: 88, kka: 85, pjok: 98 } },
+      { no: 30, nama: 'SAFA AISATUN KHASANAH', scores: { bindo: 75, mtk: 80, pancasila: 62, tembang: 64, ipas: 56, bjawa: 60, bing: 73, kka: 55, pjok: 82 } },
+      { no: 31, nama: 'SELVIA SAFITRI', scores: { bindo: 80, mtk: 70, pancasila: 98, tembang: 70, ipas: 84, bjawa: 67, bing: 78, kka: 85, pjok: 90 } }
     ];
+
+    function defaultNISN(no) {
+      return '014' + String(no).padStart(7, '0');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function getStudents() {
+      return RAW_DATA.map(r => {
+        const vals = SUBJECTS.map(sub => r.scores[sub.key]);
+        const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+        const meta = studentMeta[r.no] || {};
+        const nisn = meta.nisn || defaultNISN(r.no);
+        const wa = meta.wa || '';
+
+        let status = 'pengayaan', statusLabel = 'Pengayaan (≥80)', badgeClass = 'badge-success';
+        if (avg < 70) {
+          status = 'intervensi'; statusLabel = 'Intervensi (<70)'; badgeClass = 'badge-danger';
+        } else if (avg < 80) {
+          status = 'penguatan'; statusLabel = 'Penguatan (70–79)'; badgeClass = 'badge-warning';
+        }
+
+        const priorities = SUBJECTS.map(sub => ({
+          key: sub.key,
+          label: sub.label,
+          full: sub.full,
+          book: sub.book,
+          score: r.scores[sub.key]
+        })).sort((a, b) => a.score - b.score);
+
+        return { no: r.no, nama: r.nama, nisn, wa, scores: r.scores, avg, status, statusLabel, badgeClass, priorities };
+      });
+    }
+
+    function generateWeeklyPlan(s) {
+      const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
+      const customPlan = customTasks[s.no] || {};
+      return days.map((day, i) => {
+        const p = s.priorities[i % s.priorities.length];
+        const saved = customPlan[day];
+        const subjKey = saved && saved.subjKey ? saved.subjKey : p.key;
+        const subjObj = SUBJECTS.find(x => x.key === subjKey) || p;
+        const score = s.scores[subjKey];
+        const level = score < 70 ? 'Intervensi' : score < 80 ? 'Penguatan' : 'Pengayaan';
+        const bankList = TASK_BANK[subjKey] || [];
+        const defaultIdx = score < 70 ? 0 : score < 80 ? 1 : Math.min(2, bankList.length - 1);
+        const defaultDesc = bankList[defaultIdx] || `Kerjakan misi ringan ${subjObj.full} selama 15–20 menit di rumah.`;
+        const desc = saved && saved.desc ? saved.desc : defaultDesc;
+        return {
+          key: `${s.no}_${day}_${subjKey}`,
+          day,
+          subjKey,
+          mapel: subjObj.full,
+          book: subjObj.book,
+          level,
+          desc,
+          isCustom: !!(saved && saved.desc),
+          tp: `Tujuan Pembelajaran ${subjObj.full} sesuai ${subjObj.book}`
+        };
+      });
+    }
 
     // 3. LOCALSTORAGE HELPERS
     const LS_META_KEY = 'sipembelas_jambu01_meta_v2';
     const LS_TASKS_KEY = 'sipembelas_jambu01_tasks_v2';
     const LS_PARENT_KEY = 'sipembelas_jambu01_parent_v2';
+    const LS_CUSTOM_KEY = 'sipembelas_jambu01_custom_tasks_v1';
+    const LS_PIN_KEY = 'sipembelas_jambu01_pin_v1';
+    const DEFAULT_PIN = '202601';
 
     function loadJSON(key, fallback) {
       try { return JSON.parse(localStorage.getItem(key)) || fallback; }
@@ -1080,62 +1240,127 @@
     let studentMeta = loadJSON(LS_META_KEY, {});
     let studentTasks = loadJSON(LS_TASKS_KEY, {});
     let parentVals = loadJSON(LS_PARENT_KEY, {});
+    let customTasks = loadJSON(LS_CUSTOM_KEY, {});
     let loggedInNo = null;
+    let guruAuthenticated = false;
+    let pendingTabTarget = 'guru';
 
-    function defaultNISN(no) {
-      return '014' + String(no).padStart(7, '0');
+    function getStoredPin() {
+      try { return localStorage.getItem(LS_PIN_KEY) || DEFAULT_PIN; }
+      catch { return DEFAULT_PIN; }
+    }
+    function setStoredPin(newPin) {
+      try { localStorage.setItem(LS_PIN_KEY, newPin); } catch {}
     }
 
-    function getStudents() {
-      return RAW_STUDENTS.map(raw => {
-        const meta = studentMeta[raw.no] || {};
-        const vals = SUBJECTS.map(s => raw.scores[s.key]);
-        const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
-        const sorted = SUBJECTS.map(s => ({ ...s, score: raw.scores[s.key] })).sort((a, b) => a.score - b.score);
-        let statusKey = 'penguatan', statusLabel = 'Penguatan', badgeClass = 'badge-warning';
-        if (avg < 70) { statusKey = 'intervensi'; statusLabel = 'Intervensi'; badgeClass = 'badge-danger'; }
-        else if (avg >= 80) { statusKey = 'pengayaan'; statusLabel = 'Pengayaan'; badgeClass = 'badge-success'; }
-        return {
-          ...raw,
-          nisn: meta.nisn || defaultNISN(raw.no),
-          wa: meta.wa || '',
-          avg,
-          statusKey,
-          statusLabel,
-          badgeClass,
-          priorities: sorted.slice(0, 3)
-        };
-      });
+    // 4. NAVIGASI TAB & PROTEKSI PIN GURU
+    function updateTabLabels() {
+      document.getElementById('tabGuruBtn').textContent = (guruAuthenticated ? '📊' : '🔒') + ' Dashboard Guru';
+      document.getElementById('tabKemitraanBtn').textContent = (guruAuthenticated ? '🤝' : '🔒') + ' Kemitraan Ortu';
     }
 
-    function generateWeeklyPlan(st) {
-      const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
-      const picks = [st.priorities[0], st.priorities[1], st.priorities[2], st.priorities[0], st.priorities[1]];
-      return days.map((day, idx) => {
-        const subj = picks[idx];
-        let level = 'Penguatan', desc = '';
-        if (subj.score < 70) {
-          level = 'Intervensi';
-          desc = `Pelajari ulang konsep dasar pada buku "${subj.book}". Kerjakan 3 soal latihan paling mudah dengan didampingi orang tua (15–20 menit).`;
-        } else if (subj.score < 80) {
-          level = 'Penguatan';
-          desc = `Ulas kembali materi "${subj.book}". Selesaikan 4 soal penerapan sehari-hari lalu tandai nomor yang masih membingungkan.`;
+    function requestGuruAccess(mode) {
+      if (guruAuthenticated) {
+        switchMode(mode);
+        return;
+      }
+      pendingTabTarget = mode;
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinErrorMsg').style.display = 'none';
+      document.getElementById('pinModal').classList.add('open');
+      setTimeout(() => document.getElementById('pinInput').focus(), 100);
+    }
+
+    function closePinModal() {
+      document.getElementById('pinModal').classList.remove('open');
+    }
+
+    function verifyPinInput() {
+      const pin = (document.getElementById('pinInput').value || '').trim();
+      const err = document.getElementById('pinErrorMsg');
+      if (!pin) {
+        err.textContent = 'Silakan masukkan PIN Guru terlebih dahulu.';
+        err.style.display = 'block';
+        return;
+      }
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(function(valid) {
+            if (valid || pin === getStoredPin()) {
+              guruAuthenticated = true;
+              updateTabLabels();
+              closePinModal();
+              switchMode(pendingTabTarget);
+              showToast('Akses Guru berhasil dibuka!');
+            } else {
+              err.textContent = 'PIN Guru salah. Silakan coba lagi.';
+              err.style.display = 'block';
+            }
+          })
+          .verifikasiPinGuru(pin);
+      } else {
+        if (pin === getStoredPin()) {
+          guruAuthenticated = true;
+          updateTabLabels();
+          closePinModal();
+          switchMode(pendingTabTarget);
+          showToast('Akses Guru berhasil dibuka!');
         } else {
-          level = 'Pengayaan';
-          desc = `Buat ringkasan singkat / contoh soal sendiri dari "${subj.book}" dan ceritakan hasilnya kepada orang tua (tantangan mandiri).`;
+          err.textContent = 'PIN Guru salah. Silakan coba lagi.';
+          err.style.display = 'block';
         }
-        return { key: `${subj.key}_${idx}`, day, mapel: subj.full, book: subj.book, tp: subj.tp, score: subj.score, level, desc };
-      });
+      }
     }
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 3200);
+    function lockGuruMode() {
+      guruAuthenticated = false;
+      updateTabLabels();
+      switchMode('siswa');
+      showToast('Mode Guru telah dikunci kembali.');
     }
 
-    // 4. NAVIGASI TAB
+    function openChangePinModal() {
+      document.getElementById('studentModalContent').innerHTML = `
+        <div class="modal-header no-print">
+          <h3 style="font-size:1rem; font-weight:800;">🔑 Ganti PIN Dashboard Guru</h3>
+          <button onclick="closeModal()" class="btn btn-outline btn-sm">✕</button>
+        </div>
+        <div class="modal-body" style="max-width:420px; margin:0 auto;">
+          <label style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:4px;">PIN Lama</label>
+          <input id="oldPinInput" type="password" inputmode="numeric" class="input font-mono" style="width:100%; margin-bottom:10px;" placeholder="Masukkan PIN lama" />
+          <label style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:4px;">PIN Baru (minimal 4 angka)</label>
+          <input id="newPinInput" type="password" inputmode="numeric" class="input font-mono" style="width:100%; margin-bottom:10px;" placeholder="Masukkan PIN baru" />
+          <label style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:4px;">Konfirmasi PIN Baru</label>
+          <input id="confirmPinInput" type="password" inputmode="numeric" class="input font-mono" style="width:100%; margin-bottom:14px;" placeholder="Ulangi PIN baru" />
+          <button onclick="saveNewPin()" class="btn btn-primary" style="width:100%;">Simpan PIN Baru</button>
+        </div>
+      `;
+      document.getElementById('studentModal').classList.add('open');
+    }
+
+    function saveNewPin() {
+      const oldPin = (document.getElementById('oldPinInput').value || '').trim();
+      const newPin = (document.getElementById('newPinInput').value || '').trim();
+      const confirmPin = (document.getElementById('confirmPinInput').value || '').trim();
+
+      if (oldPin !== getStoredPin()) {
+        showToast('PIN lama tidak sesuai!');
+        return;
+      }
+      if (newPin.length < 4) {
+        showToast('PIN baru minimal 4 karakter/angka.');
+        return;
+      }
+      if (newPin !== confirmPin) {
+        showToast('Konfirmasi PIN baru tidak cocok.');
+        return;
+      }
+      setStoredPin(newPin);
+      closeModal();
+      showToast('PIN Guru berhasil diperbarui!');
+    }
+
     function switchMode(mode) {
       const views = { guru: 'guruView', kemitraan: 'kemitraanView', siswa: 'siswaView' };
       const tabs = { guru: 'tabGuruBtn', kemitraan: 'tabKemitraanBtn', siswa: 'tabSiswaBtn' };
@@ -1146,20 +1371,15 @@
       if (mode === 'kemitraan') renderParentSummary();
     }
 
-    // 5. DASHBOARD GURU (KPI, GRAFIK, TABEL)
+    // 5. RENDER DASHBOARD GURU (KPI, GRAFIK BATANG, TABEL 31 SISWA)
     function renderDashboard() {
       const students = getStudents();
-      const total = students.length;
-      const classAvg = students.reduce((a, s) => a + s.avg, 0) / total;
-      const countIntervensi = students.filter(s => s.avg < 70).length;
-      const countPengayaan = students.filter(s => s.avg >= 80).length;
+      const classAvg = students.reduce((a, s) => a + s.avg, 0) / students.length;
+      const countIntervensi = students.filter(s => s.status === 'intervensi').length;
+      const countPenguatan = students.filter(s => s.status === 'penguatan').length;
+      const countPengayaan = students.filter(s => s.status === 'pengayaan').length;
 
       document.getElementById('kpiGrid').innerHTML = `
-        <div class="kpi-card">
-          <div class="kpi-label">Total Siswa</div>
-          <div class="kpi-value">${total}</div>
-          <div class="kpi-note">Kelas 6 · SD Negeri Jambu 01</div>
-        </div>
         <div class="kpi-card">
           <div class="kpi-label">Rata-rata Kelas</div>
           <div class="kpi-value">${classAvg.toFixed(1)}</div>
@@ -1170,32 +1390,34 @@
           <div class="kpi-value" style="color:var(--danger);">${countIntervensi}</div>
           <div class="kpi-note">Prioritas pendampingan intensif</div>
         </div>
+        <div class="kpi-card warning">
+          <div class="kpi-label">Perlu Penguatan (70–79)</div>
+          <div class="kpi-value" style="color:var(--warning);">${countPenguatan}</div>
+          <div class="kpi-note">Latihan mandiri terarah</div>
+        </div>
         <div class="kpi-card success">
           <div class="kpi-label">Pengayaan (≥80)</div>
           <div class="kpi-value" style="color:var(--success);">${countPengayaan}</div>
-          <div class="kpi-note">Siap tantangan & tutor sebaya</div>
+          <div class="kpi-note">Tantangan & eksplorasi lanjutan</div>
         </div>
       `;
 
-      // Grafik Batang CSS
-      const barsHtml = [];
-      const labelsHtml = [];
-      SUBJECTS.forEach(subj => {
-        const avg = students.reduce((a, s) => a + s.scores[subj.key], 0) / total;
-        const pct = Math.max(8, Math.min(100, avg));
-        const cls = avg < 72 ? 'low' : avg < 78 ? 'mid' : 'high';
-        barsHtml.push(`
-          <div class="bar-col" title="${subj.full}: ${avg.toFixed(1)}">
-            <div class="bar-val">${avg.toFixed(1)}</div>
+      const chartWrap = document.getElementById('barChartWrap');
+      const chartLabels = document.getElementById('barChartLabels');
+      chartWrap.innerHTML = SUBJECTS.map(sub => {
+        const avg = students.reduce((a, s) => a + s.scores[sub.key], 0) / students.length;
+        const pct = Math.max(4, Math.min(100, avg));
+        const cls = avg < 70 ? 'low' : avg < 80 ? 'mid' : 'high';
+        return `
+          <div class="bar-col" title="${sub.full}: ${avg.toFixed(1)}">
+            <div class="bar-val">${avg.toFixed(0)}</div>
             <div class="bar-track">
               <div class="bar-fill ${cls}" style="height:${pct}%;"></div>
             </div>
           </div>
-        `);
-        labelsHtml.push(`<div class="bar-label">${subj.label}</div>`);
-      });
-      document.getElementById('barChartWrap').innerHTML = barsHtml.join('');
-      document.getElementById('barChartLabels').innerHTML = labelsHtml.join('');
+        `;
+      }).join('');
+      chartLabels.innerHTML = SUBJECTS.map(sub => `<div class="bar-label">${sub.label}</div>`).join('');
 
       renderTable();
     }
@@ -1203,17 +1425,13 @@
     function renderTable() {
       const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
       const filter = document.getElementById('statusFilter').value;
+      const tbody = document.getElementById('studentTableBody');
+
       const list = getStudents().filter(s => {
-        const matchQ = s.nama.toLowerCase().includes(q) || s.nisn.toLowerCase().includes(q);
-        const matchF = filter === 'all' || s.statusKey === filter;
+        const matchQ = !q || s.nama.toLowerCase().includes(q) || s.nisn.toLowerCase().includes(q);
+        const matchF = filter === 'all' || s.status === filter;
         return matchQ && matchF;
       });
-
-      const tbody = document.getElementById('studentTableBody');
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="text-center" style="padding:24px; color:var(--text-subtle);">Tidak ada siswa yang sesuai pencarian.</td></tr>`;
-        return;
-      }
 
       tbody.innerHTML = list.map(s => `
         <tr>
@@ -1277,53 +1495,53 @@
             <div>
               <strong style="color:var(--primary);">Rata-rata ASAS 1: ${s.avg.toFixed(1)}</strong>
               <span class="badge ${s.badgeClass}" style="margin-left:6px;">${s.statusLabel}</span>
-            </div>
-            <div style="font-size:0.78rem; color:var(--text-subtle);">NISN: <strong class="font-mono">${s.nisn}</strong></div>
-          </div>
-
-          <h4 style="font-size:0.9rem; font-weight:800; color:var(--primary); margin-bottom:8px;">A. Rincian Nilai 9 Mata Pelajaran</h4>
-          <div class="table-wrap" style="margin-bottom:16px;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Mata Pelajaran</th>
-                  <th class="text-center">Nilai</th>
-                  <th>Status</th>
-                  <th>Referensi Buku SIBI</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${SUBJECTS.map(sub => {
-                  const sc = s.scores[sub.key];
-                  const b = sc < 70 ? '<span class="badge badge-danger">Intervensi</span>' : sc < 80 ? '<span class="badge badge-warning">Penguatan</span>' : '<span class="badge badge-success">Pengayaan</span>';
-                  return `<tr><td class="font-bold">${sub.full}</td><td class="text-center font-bold">${sc}</td><td>${b}</td><td style="font-size:0.78rem;">${sub.book}</td></tr>`;
-                }).join('')}
-              </tbody>
-            </table>
-          </div>
-
-          <h4 style="font-size:0.9rem; font-weight:800; color:var(--primary); margin-bottom:8px;">B. Jadwal Misi Belajar Rumah (Senin – Jumat, 20 Menit/Hari)</h4>
+          <h4 style="font-size:0.9rem; font-weight:800; color:var(--primary); margin-bottom:6px;">B. Jadwal Misi Belajar Rumah (Fleksibel — Pilih atau Tulis Sendiri)</h4>
+          <p class="no-print" style="font-size:0.78rem; color:var(--text-subtle); margin-bottom:10px;">
+            Ubah mata pelajaran, pilih dari <strong>Bank Tugas Sehari-hari</strong>, atau ketik tugas khusus untuk ${s.nama}, lalu klik <strong>Simpan Jadwal</strong>.
+          </p>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th style="width:90px;">Hari</th>
-                  <th style="width:140px;">Fokus Mapel</th>
-                  <th>Misi & Tujuan Pembelajaran (Buku SIBI)</th>
+                  <th style="width:155px;">Fokus Mapel</th>
+                  <th>Misi Konkret & Tujuan Pembelajaran (Buku SIBI)</th>
                   <th class="text-center print-only" style="width:70px;">Paraf</th>
                 </tr>
               </thead>
               <tbody>
-                ${plan.map(p => `
+                ${plan.map((p, idx) => {
+                  const bankOpts = (TASK_BANK[p.subjKey] || []).map(t => `<option value="${t.replace(/"/g, '&quot;')}">${t}</option>`).join('');
+                  return `
                   <tr>
                     <td class="font-bold">${p.day}</td>
-                    <td><strong>${p.mapel}</strong><br/><span style="font-size:0.72rem; color:var(--text-subtle);">${p.level}</span></td>
-                    <td style="font-size:0.8rem;">${p.desc}<br/><span style="color:var(--primary); font-size:0.72rem;"><em>TP: ${p.tp}</em></span></td>
+                    <td>
+                      <span class="print-only"><strong>${p.mapel}</strong><br/><span style="font-size:0.72rem; color:var(--text-subtle);">${p.level}</span></span>
+                      <select id="planSubj_${idx}" class="select no-print" style="width:100%; font-size:0.76rem; padding:6px;" onchange="onPlanSubjectChange(${idx}, '${s.no}')">
+                        ${SUBJECTS.map(sub => `<option value="${sub.key}" ${sub.key === p.subjKey ? 'selected' : ''}>${sub.full} (${s.scores[sub.key]})</option>`).join('')}
+                      </select>
+                      <div class="no-print" style="font-size:0.7rem; color:var(--text-subtle); margin-top:4px;">Level: <strong>${p.level}</strong></div>
+                    </td>
+                    <td style="font-size:0.8rem;">
+                      <div class="print-only">${p.desc}<br/><span style="color:var(--primary); font-size:0.72rem;"><em>TP: ${p.tp}</em></span></div>
+                      <div class="no-print">
+                        <select id="planBank_${idx}" class="select" style="width:100%; font-size:0.75rem; padding:5px 8px; margin-bottom:6px; background:#f8fafc;" onchange="applyBankTask(${idx})">
+                          <option value="">-- Pilih dari Bank Tugas Sehari-hari --</option>
+                          ${bankOpts}
+                        </select>
+                        <textarea id="planDesc_${idx}" class="textarea" rows="2" style="width:100%; font-size:0.8rem; padding:7px;">${p.desc}</textarea>
+                        <div style="color:var(--primary); font-size:0.7rem; margin-top:2px;"><em>${p.book}</em></div>
+                      </div>
+                    </td>
                     <td class="print-only text-center">☐</td>
                   </tr>
-                `).join('')}
+                `}).join('')}
               </tbody>
             </table>
+          </div>
+          <div class="no-print" style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:12px;">
+            <button onclick="resetCustomPlan(${s.no})" class="btn btn-outline btn-sm">↺ Reset Otomatis</button>
+            <button onclick="saveCustomPlan(${s.no})" class="btn btn-primary btn-sm">💾 Simpan Jadwal Tugas</button>
           </div>
 
           <div class="print-only" style="margin-top:32px;">
@@ -1347,6 +1565,42 @@
       saveJSON(LS_META_KEY, studentMeta);
       showToast('NISN & No. WhatsApp berhasil disimpan.');
       renderTable();
+    }
+
+    function onPlanSubjectChange(idx, no) {
+      const subjKey = document.getElementById(`planSubj_${idx}`).value;
+      const bankSelect = document.getElementById(`planBank_${idx}`);
+      const list = TASK_BANK[subjKey] || [];
+      bankSelect.innerHTML = `<option value="">-- Pilih dari Bank Tugas Sehari-hari --</option>` +
+        list.map(t => `<option value="${t.replace(/"/g, '&quot;')}">${t}</option>`).join('');
+      if (list.length > 0) {
+        document.getElementById(`planDesc_${idx}`).value = list[0];
+      }
+    }
+
+    function applyBankTask(idx) {
+      const val = document.getElementById(`planBank_${idx}`).value;
+      if (val) document.getElementById(`planDesc_${idx}`).value = val;
+    }
+
+    function saveCustomPlan(no) {
+      const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
+      if (!customTasks[no]) customTasks[no] = {};
+      days.forEach((day, idx) => {
+        const subjKey = document.getElementById(`planSubj_${idx}`).value;
+        const desc = (document.getElementById(`planDesc_${idx}`).value || '').trim();
+        customTasks[no][day] = { subjKey, desc };
+      });
+      saveJSON(LS_CUSTOM_KEY, customTasks);
+      showToast('Jadwal tugas fleksibel berhasil disimpan & otomatis tampil di Portal Siswa!');
+      openStudentModal(no);
+    }
+
+    function resetCustomPlan(no) {
+      delete customTasks[no];
+      saveJSON(LS_CUSTOM_KEY, customTasks);
+      showToast('Jadwal tugas dikembalikan ke rekomendasi otomatis.');
+      openStudentModal(no);
     }
 
     function closeModal() {
@@ -1539,6 +1793,21 @@ _Bayu Prabowo, S.I.Kom., S.Pd. — Wali Kelas 6 SD Negeri Jambu 01_`;
     }
 
     // 11. PORTAL SISWA (LOGIN NISN, CHECKLIST & PARAF ORANG TUA)
+    function syncKeSpreadsheet(no) {
+      if (typeof google === 'undefined' || !google.script || !google.script.run) return;
+      const s = getStudents().find(x => x.no === no);
+      if (!s) return;
+      const pv = parentVals[no] || {};
+      google.script.run.simpanProgresSiswa({
+        nisn: s.nisn,
+        nama: s.nama,
+        progres: studentTasks[no] || {},
+        statusOrtu: pv.status || '',
+        catatanOrtu: pv.note || '',
+        parafOrtu: !!pv.signed
+      });
+    }
+
     function loginStudent() {
       const input = (document.getElementById('nisnLoginInput').value || '').trim();
       const err = document.getElementById('loginErrorMsg');
@@ -1564,6 +1833,7 @@ _Bayu Prabowo, S.I.Kom., S.Pd. — Wali Kelas 6 SD Negeri Jambu 01_`;
       if (!studentTasks[no]) studentTasks[no] = {};
       studentTasks[no][key] = !studentTasks[no][key];
       saveJSON(LS_TASKS_KEY, studentTasks);
+      syncKeSpreadsheet(no);
       renderStudentPortal();
     }
 
@@ -1571,6 +1841,7 @@ _Bayu Prabowo, S.I.Kom., S.Pd. — Wali Kelas 6 SD Negeri Jambu 01_`;
       if (!parentVals[no]) parentVals[no] = {};
       parentVals[no].status = code;
       saveJSON(LS_PARENT_KEY, parentVals);
+      syncKeSpreadsheet(no);
       renderStudentPortal();
     }
 
@@ -1582,6 +1853,7 @@ _Bayu Prabowo, S.I.Kom., S.Pd. — Wali Kelas 6 SD Negeri Jambu 01_`;
       parentVals[no].signed = signed;
       parentVals[no].updatedAt = new Date().toLocaleDateString('id-ID');
       saveJSON(LS_PARENT_KEY, parentVals);
+      syncKeSpreadsheet(no);
       showToast('Validasi & Paraf Digital Orang Tua tersimpan!');
       renderStudentPortal();
     }
@@ -1671,6 +1943,7 @@ _Bayu Prabowo, S.I.Kom., S.Pd. — Wali Kelas 6 SD Negeri Jambu 01_`;
     window.addEventListener('DOMContentLoaded', () => {
       renderDashboard();
       renderParentSummary();
+      updateTabLabels();
     });
   </script>
 </body>
