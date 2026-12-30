@@ -1227,7 +1227,7 @@
     const LS_PARENT_KEY = 'sipembelas_jambu01_parent_v2';
     const LS_CUSTOM_KEY = 'sipembelas_jambu01_custom_tasks_v1';
     const LS_PIN_KEY = 'sipembelas_jambu01_pin_v1';
-    const DEFAULT_PIN = '202601';
+    const DEFAULT_PIN = '202601'; // <-- UBAH DI SINI agar PIN berlaku di SEMUA browser/HP
 
     function loadJSON(key, fallback) {
       try { return JSON.parse(localStorage.getItem(key)) || fallback; }
@@ -1287,7 +1287,7 @@
       if (typeof google !== 'undefined' && google.script && google.script.run) {
         google.script.run
           .withSuccessHandler(function(valid) {
-            if (valid || pin === getStoredPin()) {
+            if (valid) {
               guruAuthenticated = true;
               updateTabLabels();
               closePinModal();
